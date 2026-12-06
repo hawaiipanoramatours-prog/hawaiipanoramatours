@@ -1,7 +1,11 @@
 import { useOutletContext } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import React from 'react'
+import { currentAttribution } from '../lib/attribution'
 
+// Messages go into the booking system (owner alert, guest confirmation, lead list
+// with the ad click). Formspree stays as a fallback so no message is ever lost.
+const LEAD_ENDPOINT = 'https://booking.hawaiipanoramatours.com/api/inquiries'
 const FORM_ENDPOINT = 'https://formspree.io/f/mwpapqeq' //
 
 function getThanksUrl() {
@@ -22,6 +26,7 @@ export function Contact() {
     email: '',
     subject: '',
     message: '',
+    company: '', // honeypot: hidden from people, filled in by bots
   })
   const [status, setStatus] = React.useState('idle') // idle | submitting | success | error
 
@@ -35,30 +40,49 @@ export function Contact() {
     if (status === 'submitting') return
     setStatus('submitting')
 
+    let sent = false
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const res = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
+          ...formData,
+          lang: L,
+          page: window.location.href,
+          attribution: currentAttribution(),
         }),
       })
-
-      if (res.ok) {
-        setStatus('success')
-        setFormData({ name: '', email: '', subject: '', message: '' })
-        window.location.href = thanksUrl
-      } else {
-        setStatus('error')
-      }
+      sent = res.ok
     } catch (err) {
       console.error(err)
+    }
+
+    if (!sent) {
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+          }),
+        })
+        sent = res.ok
+      } catch (err) {
+        console.error(err)
+      }
+    }
+
+    if (sent) {
+      setStatus('success')
+      setFormData({ name: '', email: '', subject: '', message: '', company: '' })
+      window.location.href = thanksUrl
+    } else {
       setStatus('error')
     }
   }
@@ -121,6 +145,21 @@ export function Contact() {
 
               {/* Redirect */}
               <input type="hidden" name="_redirect" value={thanksUrl} />
+
+              {/* Spam trap: invisible to people, bots fill it in */}
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                <label>
+                  Company
+                  <input
+                    type="text"
+                    name="company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.company}
+                    onChange={handleChange('company')}
+                  />
+                </label>
+              </div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>

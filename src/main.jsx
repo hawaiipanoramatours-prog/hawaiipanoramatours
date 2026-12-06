@@ -13,6 +13,14 @@ import Booking from './pages/Booking'
 // ✨ Neu importieren:
 import Impressum from './pages/Impressum'
 import Datenschutz from './pages/Datenschutz'
+import { captureAttribution } from './lib/attribution'
+
+// Remember the ad click / campaign the visitor arrived with (sent with the contact form).
+try {
+  captureAttribution()
+} catch {
+  /* never block the site */
+}
 
 const router = createBrowserRouter([
   {
