@@ -76,6 +76,30 @@ export function Hero({ content, lang = 'de' }) {
               {pick(h.subtitle, lang) || subtitleFallback[lang] || subtitleFallback.de}
             </p>
 
+            <p className="font-poppins text-sm md:text-base text-white/90 mb-4">
+              {lang === 'en' ? 'Every private tour includes your own guide, private transportation, and a custom itinerary.' : 'Bei jeder Privattour sind Ihr eigener Guide, privater Transport und eine individuell geplante Route enthalten.'}
+            </p>
+            <div className="font-poppins mb-5">
+              <p className="font-semibold">{lang === 'en' ? '1–3 guests · $550  |  4–6 guests · $750' : '1–3 Gäste · $550  |  4–6 Gäste · $750'}</p>
+              <p className="text-sm text-white/90">{lang === 'en' ? 'Per private group' : 'Pro privater Gruppe'}</p>
+            </div>
+            <div className="flex flex-col items-center gap-1 mb-5 font-poppins">
+              <a href={content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer"
+                className="inline-flex w-fit max-w-full min-h-[44px] items-center justify-center rounded-full bg-turquoise px-5 sm:px-6 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-white">
+                {lang === 'en' ? 'Book Your Private Tour' : 'Private Tour buchen'}
+              </a>
+              <p className="text-sm text-white/90">{lang === 'en' ? 'Check dates & availability' : 'Termine und Verfügbarkeit prüfen'}</p>
+            </div>
+            <aside className="max-w-lg mx-auto mb-7 font-poppins text-sm text-white/95">
+              <p className="font-semibold">{lang === 'en' ? 'Still exploring your options?' : 'Sind Sie noch unentschlossen?'}</p>
+              <a href={content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer" className="inline-block py-1 underline underline-offset-4">
+                {lang === 'en' ? 'Design your custom request →' : 'Individuelle Anfrage gestalten →'}
+              </a>
+              <p>{lang === 'en'
+                ? 'Below the tour packages, select “Design your custom experience” to send us your request. No obligation to book.'
+                : 'Wählen Sie unter den Tourpaketen „Design your custom experience“, um uns Ihre Anfrage zu senden. Die Anfrage ist unverbindlich.'}</p>
+            </aside>
+
             {/* Trust Block */}
             <div className="mx-auto max-w-md sm:max-w-lg text-left mb-9">
               <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm p-5">
@@ -96,23 +120,7 @@ export function Hero({ content, lang = 'de' }) {
               </div>
             </div>
 
-            {/* Primary CTA */}
             <div className="flex flex-col items-center gap-3">
-              <a
-                href={content?.brand?.cta?.booking || '#'}
-                target="_blank"
-                rel="noreferrer"
-                className="border-2 border-white text-white px-8 py-4 rounded-full font-poppins font-semibold text-lg hover:bg-white hover:text-black transition"
-              >
-                {lang === 'en' ? 'Choose Your Private Oʻahu Package' : "Wählen Sie Ihr O'ahu Paket"}
-              </a>
-
-              <p className="font-poppins text-sm text-white/80">
-                {lang === 'en'
-                  ? 'Pick your tour package and your perfect day starts here.'
-                  : 'Wählen Sie Ihr Tour Paket und Ihr perfekter Tag beginnt hier.'}
-              </p>
-
               <div className="flex gap-4 mt-2">
                 <a
                   href={content?.brand?.social?.instagram}
