@@ -92,12 +92,12 @@ export function Hero({ content, lang = 'de' }) {
             </div>
             <aside className="max-w-lg mx-auto mb-7 font-poppins text-sm text-white/95">
               <p className="font-semibold">{lang === 'en' ? 'Still exploring your options?' : 'Sind Sie noch unentschlossen?'}</p>
-              <a href={content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer" className="inline-block py-1 underline underline-offset-4">
+              <a href={content?.brand?.cta?.concierge || content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer" className="inline-block py-1 underline underline-offset-4">
                 {lang === 'en' ? 'Design your custom request →' : 'Individuelle Anfrage gestalten →'}
               </a>
               <p>{lang === 'en'
-                ? 'Below the tour packages, select “Design your custom experience” to send us your request. No obligation to book.'
-                : 'Wählen Sie unter den Tourpaketen „Design your custom experience“, um uns Ihre Anfrage zu senden. Die Anfrage ist unverbindlich.'}</p>
+                ? 'Tell our AI concierge what you have in mind, and we will put together your custom tour. No obligation to book.'
+                : 'Erzählen Sie unserem KI-Concierge, was Sie sich wünschen – wir stellen daraus Ihre individuelle Tour zusammen. Die Anfrage ist unverbindlich.'}</p>
             </aside>
 
             {/* Trust Block */}
