@@ -1,3 +1,4 @@
+import { localize } from '../lib/localize'
 import { useOutletContext } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ServicesSection, Offerings } from '../components/Sections.impl'
@@ -15,12 +16,14 @@ export function Services() {
       >
         <div className="container mx-auto px-6 text-center">
           <h1 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            {lang === 'en' ? 'My services' : 'Meine Dienstleistungen'}
+            {localize(lang, 'Meine Dienstleistungen', 'My services', "Mis servicios")}
           </h1>
           <p className="font-poppins text-xl text-white/90 max-w-3xl mx-auto">
-            {lang === 'en'
-              ? 'From first planning to support and guide on-island'
-              : 'Von der ersten Planung bis zur Betreuung und Guide vor Ort'}
+            {localize(lang,
+              'Von der ersten Planung bis zur Betreuung und Guide vor Ort',
+              'From first planning to support and guide on-island',
+              "Desde la planificación inicial hasta el acompañamiento en la isla"
+            )}
           </p>
         </div>
       </motion.div>

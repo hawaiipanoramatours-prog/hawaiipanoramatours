@@ -1,3 +1,4 @@
+import { localize } from '../lib/localize'
 import { useOutletContext } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import React from 'react'
@@ -47,7 +48,7 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
-          lang: L,
+          lang: L === 'es' ? 'en' : L,
           page: window.location.href,
           attribution: currentAttribution(),
         }),
@@ -97,10 +98,14 @@ export function Contact() {
       >
         <div className="container mx-auto px-6 text-center">
           <h1 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            {L === 'en' ? 'Contact' : 'Kontakt'}
+            {localize(L, 'Kontakt', 'Contact', "Contacto")}
           </h1>
           <p className="font-poppins text-xl text-white/90 max-w-3xl mx-auto">
-            {L === 'en' ? "Let's plan your dream trip" : 'Lassen Sie mich Ihre Traumreise planen'}
+            {localize(L,
+              'Lassen Sie mich Ihre Traumreise planen',
+              "Let's plan your dream trip",
+              "Planifiquemos el viaje de tus sueños"
+            )}
           </p>
         </div>
       </motion.div>
@@ -111,7 +116,7 @@ export function Contact() {
           {/* Linke Seite: Kontaktinfos */}
           <div>
             <h2 className="font-playfair text-3xl font-bold text-gray-800 mb-8">
-              {L === 'en' ? 'Get in touch' : 'Nehmen Sie Kontakt auf'}
+              {localize(L, 'Nehmen Sie Kontakt auf', 'Get in touch', "Ponte en contacto")}
             </h2>
             <div className="space-y-4 font-poppins text-gray-600">
               <p>{content.brand.social.email}</p>
@@ -123,7 +128,7 @@ export function Contact() {
                 rel="noreferrer"
                 className="mt-4 inline-block bg-turquoise text-white px-6 py-3 rounded-full"
               >
-                {L === 'en' ? 'Book a call' : 'Jetzt Termin buchen'}
+                {localize(L, 'Jetzt Termin buchen', 'Book a call', "Agenda una llamada")}
               </a>
             </div>
           </div>
@@ -164,7 +169,7 @@ export function Contact() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
-                    {L === 'en' ? 'Name *' : 'Name *'}
+                    {localize(L, 'Name *', 'Name *', "Nombre *")}
                   </label>
                   <input
                     type="text"
@@ -178,7 +183,7 @@ export function Contact() {
 
                 <div>
                   <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
-                    {L === 'en' ? 'Email *' : 'E-Mail *'}
+                    {localize(L, 'E-Mail *', 'Email *', "Correo electrónico *")}
                   </label>
                   <input
                     type="email"
@@ -193,7 +198,7 @@ export function Contact() {
 
               <div>
                 <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
-                  {L === 'en' ? 'Subject' : 'Betreff'}
+                  {localize(L, 'Betreff', 'Subject', "Asunto")}
                 </label>
                 <input
                   type="text"
@@ -206,7 +211,7 @@ export function Contact() {
 
               <div>
                 <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
-                  {L === 'en' ? 'Message *' : 'Nachricht *'}
+                  {localize(L, 'Nachricht *', 'Message *', "Mensaje *")}
                 </label>
                 <textarea
                   name="message"
@@ -220,10 +225,12 @@ export function Contact() {
 
               {status === 'error' && (
                 <p className="text-sm text-red-500 font-poppins">
-                  {L === 'en'
-                    ? `Oops, something went wrong. Please try again later or email ${content.brand.social.email}.`
-                    : `Ups, etwas ist schiefgelaufen. Bitte versuchen Sie es später noch einmal
-                  oder schreiben Sie direkt an ${content.brand.social.email}.`}
+                  {localize(L,
+                    `Ups, etwas ist schiefgelaufen. Bitte versuchen Sie es später noch einmal
+                  oder schreiben Sie direkt an ${content.brand.social.email}.`,
+                    `Oops, something went wrong. Please try again later or email ${content.brand.social.email}.`,
+                    `No se pudo enviar el mensaje. Inténtalo más tarde o escribe a ${content.brand.social.email}.`
+                  )}
                 </p>
               )}
 
@@ -237,8 +244,8 @@ export function Contact() {
                 }`}
               >
                 {status === 'submitting'
-                  ? (L === 'en' ? 'Sending…' : 'Wird gesendet…')
-                  : (L === 'en' ? 'Send message' : 'Nachricht senden')}
+                  ? (localize(L, 'Wird gesendet…', 'Sending…', "Enviando…"))
+                  : (localize(L, 'Nachricht senden', 'Send message', "Enviar mensaje"))}
               </button>
             </motion.form>
           </motion.div>

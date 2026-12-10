@@ -14,255 +14,407 @@
       "phone": "",
       "place": "Hawaii, USA"
     },
-   "cta": {
-    "inquiry": {
-      "de": "https://form.typeform.com/to/rw6xVezT",
-      "en": "https://form.typeform.com/to/zIfGTRI3"
-    },
-  "booking": "https://booking.hawaiipanoramatours.com",
-  "concierge": "https://booking.hawaiipanoramatours.com/concierge"
+    "cta": {
+      "inquiry": {
+        "de": "https://form.typeform.com/to/rw6xVezT",
+        "en": "https://form.typeform.com/to/zIfGTRI3"
+      },
+      "booking": "https://booking.hawaiipanoramatours.com",
+      "concierge": "https://booking.hawaiipanoramatours.com/concierge"
     }
   },
-
-  "i18n": {
-    "default": "de",
-    "languages": ["de", "en"],
-    "useGoogleTranslate": true
-    },
-
   "header": {
     "nav": [
-      { "name": { "de": "Home", "en": "Home" }, "path": "/" },
-      { "name": { "de": "Dienstleistungen", "en": "Services" }, "path": "https://booking.hawaiipanoramatours.com" },
-      { "name": { "de": "Über mich", "en": "About" }, "path": "/about" },
-      { "name": { "de": "Kontakt", "en": "Contact" }, "path": "/contact" }
-    ],
-    "googleTranslate": { "enabled": true }
+      {
+        "name": {
+          "de": "Home",
+          "en": "Home",
+          "es": "Inicio"
+        },
+        "path": "/"
+      },
+      {
+        "name": {
+          "de": "Dienstleistungen",
+          "en": "Services",
+          "es": "Servicios"
+        },
+        "path": "https://booking.hawaiipanoramatours.com"
+      },
+      {
+        "name": {
+          "de": "Über mich",
+          "en": "About",
+          "es": "Sobre mí"
+        },
+        "path": "/about"
+      },
+      {
+        "name": {
+          "de": "Kontakt",
+          "en": "Contact",
+          "es": "Contacto"
+        },
+        "path": "/contact"
+      }
+    ]
   },
-
   "hero": {
     "bg": "pexels-troy-squillaci-1303476-2521619-min.jpg",
-    "title": { "de": "Erleben Sie O'ahu–", "en": "Explore O'ahu–" },
-    "highlight": { "de": "mit Ihrem privaten örtlichen Reiseführer", "en": "with Your Private Local Guide" },
+    "title": {
+      "de": "Erleben Sie O'ahu–",
+      "en": "Explore O'ahu–",
+      "es": "Explora Oʻahu"
+    },
+    "highlight": {
+      "de": "mit Ihrem privaten örtlichen Reiseführer",
+      "en": "with Your Private Local Guide",
+      "es": "con tu guía local privado"
+    },
     "subtitle": {
       "de": "Perfekt für Paare, Alleinreisende und kleine Gruppen, die ein wirklich persönliches, privates Inselerlebnis wünschen.",
-      "en": "Perfect for couples, solo travelers and small groups who want a truly personalized, beautiful private island experience."
+      "en": "Perfect for couples, solo travelers and small groups who want a truly personalized, beautiful private island experience.",
+      "es": "Ideal para parejas, personas que viajan solas y grupos pequeños que buscan una experiencia privada y personalizada en la isla."
     },
     "ctaPlan": {
-      "label": { "de": "Ihre private O'ahu-Reise gestalten", "en": "Design Your Private O'ahu Experience" }
+      "label": {
+        "de": "Ihre private O'ahu-Reise gestalten",
+        "en": "Design Your Private O'ahu Experience",
+        "es": "Diseña tu experiencia privada en Oʻahu"
+      }
     },
     "ctaServices": {
-      "label": { "de": "Meine Concierge-Dienste", "en": "My concierge services" }
+      "label": {
+        "de": "Meine Concierge-Dienste",
+        "en": "My concierge services",
+        "es": "Mis servicios de concierge"
+      }
     }
   },
-
   "how": {
-    "title": { "de": "Wie es funktioniert", "en": "How it works" },
+    "title": {
+      "de": "Wie es funktioniert",
+      "en": "How it works",
+      "es": "Cómo funciona"
+    },
     "subtitle": {
       "de": "In nur drei einfachen Schritten zu Ihrer perfekten Hawai'i-Reise",
-      "en": "Three simple steps to your perfect Hawai‘i trip"
+      "en": "Three simple steps to your perfect Hawai‘i trip",
+      "es": "Tres pasos para preparar tu viaje a Hawaiʻi"
     },
     "steps": [
       {
         "icon": "FiUser",
         "step": "01",
-        "title": { "de": "Persönliches Kennenlernen", "en": "Personal intro" },
-        "desc": { "de": "Wir lernen uns kennen", "en": "We get to know each other" }
+        "title": {
+          "de": "Persönliches Kennenlernen",
+          "en": "Personal intro",
+          "es": "Nos conocemos"
+        },
+        "desc": {
+          "de": "Wir lernen uns kennen",
+          "en": "We get to know each other",
+          "es": "Hablamos de lo que quieres hacer"
+        }
       },
       {
         "icon": "FiMap",
         "step": "02",
-        "title": { "de": "Individuelle Planung", "en": "Custom planning" },
-        "desc": { "de": "Maßgeschneiderte Route", "en": "Tailored itinerary with insider tips" }
+        "title": {
+          "de": "Individuelle Planung",
+          "en": "Custom planning",
+          "es": "Planificación a medida"
+        },
+        "desc": {
+          "de": "Maßgeschneiderte Route",
+          "en": "Tailored itinerary with insider tips",
+          "es": "Itinerario personalizado con recomendaciones locales"
+        }
       },
       {
         "icon": "FiHeart",
         "step": "03",
-        "title": { "de": "Betreuung vor Ort", "en": "On-site support" },
-        "desc": { "de": "Ich bin für Sie da", "en": "I’m there for you during your trip" }
+        "title": {
+          "de": "Betreuung vor Ort",
+          "en": "On-site support",
+          "es": "Asistencia en la isla"
+        },
+        "desc": {
+          "de": "Ich bin für Sie da",
+          "en": "I’m there for you during your trip",
+          "es": "Estoy a tu disposición durante el viaje"
+        }
       }
     ]
   },
-
-"services": [
-  {
-    "icon": "FiUsers",
-    "title": { 
-      "de": "Private Reiseführung", 
-      "en": "Private Guided Experience" 
+  "services": [
+    {
+      "icon": "FiUsers",
+      "title": {
+        "de": "Private Reiseführung",
+        "en": "Private Guided Experience",
+        "es": "Experiencia con guía privado"
+      },
+      "desc": {
+        "de": "Individuell kuratierte Erlebnisse auf Oʻahu",
+        "en": "Individually curated experiences on Oʻahu",
+        "es": "Experiencias a medida en Oʻahu"
+      },
+      "price": {
+        "de": "$449 bis zu 2 Gäste",
+        "en": "$449 up to 2 guests",
+        "es": "$449 para hasta 2 personas"
+      },
+      "features": {
+        "de": [
+          "Private, maßgeschneiderte Touren",
+          "Persönliche Begleitung & Übersetzung",
+          "Exklusive Aktivitätenbuchung",
+          "Direkte Betreuung während Ihres Aufenthalts"
+        ],
+        "en": [
+          "Fully personalized route",
+          "Privately guided by a local expert",
+          "Water included",
+          "Traditional lei greeting included"
+        ],
+        "es": [
+          "Ruta personalizada",
+          "Guía local privado",
+          "Agua incluida",
+          "Bienvenida con un lei tradicional"
+        ]
+      }
     },
-    "desc": { 
-      "de": "Individuell kuratierte Erlebnisse auf Oʻahu", 
-      "en": "Individually curated experiences on Oʻahu" 
+    {
+      "icon": "FiStar",
+      "title": {
+        "de": "Privates Tourerlebnis",
+        "en": "Private Guided Experience",
+        "es": "Experiencia con guía privado"
+      },
+      "desc": {
+        "de": "Exklusive Premium-Erlebnisse mit besonderem Zugang",
+        "en": "Individually curated experiences up to 4 guests",
+        "es": "Experiencias a medida para hasta 4 personas"
+      },
+      "price": {
+        "de": "$749 bis zu 4 Gäste",
+        "en": "$749 up to 4 guests",
+        "es": "$749 para hasta 4 personas"
+      },
+      "features": {
+        "de": [
+          "Private tour",
+          "Wasser und leichte snacks",
+          "Komfortable Transportation",
+          "Lei greeting"
+        ],
+        "en": [
+          "Fully personlized route",
+          "Water inlcuded",
+          "Privately guided by a local expert",
+          "Traditional lei greeting included"
+        ],
+        "es": [
+          "Ruta personalizada",
+          "Agua incluida",
+          "Guía local privado",
+          "Bienvenida con un lei tradicional"
+        ]
+      }
     },
-    "price": { 
-      "de": "$449 bis zu 2 Gäste", 
-      "en": "$449 up to 2 guests" 
-    },
-    "features": {
-      "de": [
-        "Private, maßgeschneiderte Touren",
-        "Persönliche Begleitung & Übersetzung",
-        "Exklusive Aktivitätenbuchung",
-        "Direkte Betreuung während Ihres Aufenthalts"
-      ],
-      "en": [
-        "Fully personalized route",
-        "Privately guided by a local expert",
-        "Water included",
-        "Traditional lei greeting included"
-      ]
+    {
+      "icon": "FiCompass",
+      "title": {
+        "de": "Selbstgeführter Reiseplan",
+        "en": "Custom Travel Planning",
+        "es": "Planificación de viajes a medida"
+      },
+      "desc": {
+        "de": "Strukturierter Reiseplan für unabhängige Entdecker",
+        "en": "Custom experiences for special occasions, honeymoons & group travel",
+        "es": "Experiencias para ocasiones especiales, lunas de miel y viajes en grupo"
+      },
+      "price": {
+        "de": "Anfragen",
+        "en": "Enquire",
+        "es": "Consultar"
+      },
+      "features": {
+        "de": [
+          "Individuell ausgearbeiteter Reiseplan",
+          "Empfohlene Aktivitäten & Spots",
+          "Lokale Insider-Empfehlungen",
+          "Support vor Vor- und während Reiseaufenthalt"
+        ],
+        "en": [
+          "Customized travel outline",
+          "Birthdays & special occasions",
+          "Honeymoons & romantic experiences",
+          "Group travel & multi-day planning"
+        ],
+        "es": [
+          "Plan de viaje personalizado",
+          "Cumpleaños y ocasiones especiales",
+          "Lunas de miel y escapadas románticas",
+          "Viajes en grupo y planificación de varios días"
+        ]
+      }
     }
-  },
-  {
-    "icon": "FiStar",
-    "title": { 
-      "de": "Privates Tourerlebnis", 
-      "en": "Private Guided Experience" 
-    },
-    "desc": { 
-      "de": "Exklusive Premium-Erlebnisse mit besonderem Zugang", 
-      "en": "Individually curated experiences up to 4 guests" 
-    },
-    "price": { 
-      "de": "$749 bis zu 4 Gäste", 
-      "en": "$749 up to 4 guests" 
-    },
-    "features": {
-      "de": [
-        "Private tour",
-        "Wasser und leichte snacks",
-        "Komfortable Transportation",
-        "Lei greeting"
-      ],
-      "en": [
-        "Fully personlized route",
-        "Water inlcuded",
-        "Privately guided by a local expert",
-        "Traditional lei greeting included"
-      ]
-    }
-  },
-  {
-    "icon": "FiCompass",
-    "title": { 
-      "de": "Selbstgeführter Reiseplan", 
-      "en": "Custom Travel Planning" 
-    },
-    "desc": { 
-      "de": "Strukturierter Reiseplan für unabhängige Entdecker", 
-      "en": "Custom experiences for special occasions, honeymoons & group travel" 
-    },
-    "price": { 
-      "de": "Anfragen", 
-      "en": "Enquire" 
-    },
-    "features": {
-      "de": [
-        "Individuell ausgearbeiteter Reiseplan",
-        "Empfohlene Aktivitäten & Spots",
-        "Lokale Insider-Empfehlungen",
-        "Support vor Vor- und während Reiseaufenthalt"
-      ],
-      "en": [
-        "Customized travel outline",
-        "Birthdays & special occasions",
-        "Honeymoons & romantic experiences",
-        "Group travel & multi-day planning"
-      ]
-    }
-  }
-],
-
+  ],
   "offerings": [
     {
       "icon": "FiMapPin",
-      "title": { "de": "Tagesplanung & Orientierung", "en": "Planning & Orientation" },
-      "desc": { "de": "Stressfrei erkunden", "en": "Explore stress-free" }
+      "title": {
+        "de": "Tagesplanung & Orientierung",
+        "en": "Planning & Orientation",
+        "es": "Planificación y orientación"
+      },
+      "desc": {
+        "de": "Stressfrei erkunden",
+        "en": "Explore stress-free",
+        "es": "Explora sin estrés"
+      }
     },
     {
       "icon": "FiGlobe",
-      "title": { "de": "Übersetzung & Begleitung", "en": "Local Assistance" },
-      "desc": { "de": "Brücken bauen", "en": "Support when needed" }
+      "title": {
+        "de": "Übersetzung & Begleitung",
+        "en": "Local Assistance",
+        "es": "Asistencia local"
+      },
+      "desc": {
+        "de": "Brücken bauen",
+        "en": "Support when needed",
+        "es": "Ayuda cuando la necesites"
+      }
     },
     {
       "icon": "FiCar",
-      "title": { "de": "Mietwagen & Aktivitäten", "en": "Activities & Experiences " },
-      "desc": { "de": "Alles aus einer Hand", "en": "Handpicked options" }
+      "title": {
+        "de": "Mietwagen & Aktivitäten",
+        "en": "Activities & Experiences ",
+        "es": "Actividades y experiencias"
+      },
+      "desc": {
+        "de": "Alles aus einer Hand",
+        "en": "Handpicked options",
+        "es": "Opciones seleccionadas personalmente"
+      }
     },
     {
       "icon": "FiEye",
-      "title": { "de": "Insider-Tipps", "en": "Insider tips" },
-      "desc": { "de": "Versteckte Paradiese", "en": "Hidden gems" }
+      "title": {
+        "de": "Insider-Tipps",
+        "en": "Insider tips",
+        "es": "Consejos locales"
+      },
+      "desc": {
+        "de": "Versteckte Paradiese",
+        "en": "Hidden gems",
+        "es": "Rincones poco conocidos"
+      }
     },
     {
       "icon": "FiMountain",
-      "title": { "de": "Wanderungsempfehlungen", "en": "Hiking" },
-      "desc": { "de": "Sichere Spots", "en": "Safe scenic spots" }
+      "title": {
+        "de": "Wanderungsempfehlungen",
+        "en": "Hiking",
+        "es": "Senderismo"
+      },
+      "desc": {
+        "de": "Sichere Spots",
+        "en": "Safe scenic spots",
+        "es": "Rutas seguras con buenas vistas"
+      }
     },
     {
       "icon": "FiCamera",
-      "title": { "de": "Fotoshootings", "en": "Photoshoots" },
-      "desc": { "de": "Traumorte", "en": "Dream locations" }
+      "title": {
+        "de": "Fotoshootings",
+        "en": "Photoshoots",
+        "es": "Sesiones de fotos"
+      },
+      "desc": {
+        "de": "Traumorte",
+        "en": "Dream locations",
+        "es": "Lugares de ensueño"
+      }
     }
   ],
-
-"testimonials": [
-  {
-    "name": "Tatiana & Sebastian S.",
-    "text": {
-      "de": "Alles Top gelaufen mit Nasia, pünktlich und mega nett. Hat uns alles super erklärt und viele Tipps gegeben.",
-      "en": "Everything went perfectly with Nasia – punctual, incredibly kind, and full of great tips. She explained everything clearly and made our trip unforgettable."
+  "testimonials": [
+    {
+      "name": "Tatiana & Sebastian S.",
+      "text": {
+        "de": "Alles Top gelaufen mit Nasia, pünktlich und mega nett. Hat uns alles super erklärt und viele Tipps gegeben.",
+        "en": "Everything went perfectly with Nasia – punctual, incredibly kind, and full of great tips. She explained everything clearly and made our trip unforgettable.",
+        "es": "Todo salió perfecto con Nasia. Fue puntual, muy amable y nos dio muchísimos consejos. Nos explicó todo con claridad e hizo que nuestro viaje fuera inolvidable."
+      },
+      "rating": 5
     },
-    "rating": 5
-  },
-  {
-    "name": "Jennifer T.",
-    "text": {
-      "de": "Die authentischste Hawaii-Erfahrung, die wir uns hätten wünschen können. Absolut empfehlenswert!",
-      "en": "The most authentic Hawai‘i experience we could have asked for. Highly recommended!"
+    {
+      "name": "Jennifer T.",
+      "text": {
+        "de": "Die authentischste Hawaii-Erfahrung, die wir uns hätten wünschen können. Absolut empfehlenswert!",
+        "en": "The most authentic Hawai‘i experience we could have asked for. Highly recommended!",
+        "es": "La experiencia más auténtica que podríamos haber pedido en Hawaiʻi. ¡Muy recomendable!"
+      },
+      "rating": 5
     },
-    "rating": 5
-  },
-  {
-    "name": "Claudia S.",
-    "text": {
-      "de": "Nasia hat unsere Traumreise perfekt geplant. Ihre Erfahrung und Leidenschaft für Hawaii machen den Unterschied!",
-      "en": "Nasia planned our dream trip perfectly. Her experience and passion for Hawai‘i truly make the difference."
-    },
-    "rating": 5
-  }
-],
-
+    {
+      "name": "Claudia S.",
+      "text": {
+        "de": "Nasia hat unsere Traumreise perfekt geplant. Ihre Erfahrung und Leidenschaft für Hawaii machen den Unterschied!",
+        "en": "Nasia planned our dream trip perfectly. Her experience and passion for Hawai‘i truly make the difference.",
+        "es": "Nasia planificó a la perfección nuestro viaje soñado. Su experiencia y su pasión por Hawaiʻi se notan."
+      },
+      "rating": 5
+    }
+  ],
   "about": {
     "photo": "About%20me%20pic.jpg",
-    "headline": { "de": "Aloha! Ich bin Nasia 🌺", "en": "Aloha! I’m Nasia 🌺" },
+    "headline": {
+      "de": "Aloha! Ich bin Nasia 🌺",
+      "en": "Aloha! I’m Nasia 🌺",
+      "es": "¡Aloha! Soy Nasia 🌺"
+    },
     "paras": [
       {
         "de": "Seit vielen Jahren lebe ich auf Hawaiʻi und kenne die Inseln nicht nur als Reiseziel, sondern als Zuhause.",
-        "en": "I’ve lived in Hawaiʻi for many years and know the islands not just as a destination, but as my home."
+        "en": "I’ve lived in Hawaiʻi for many years and know the islands not just as a destination, but as my home.",
+        "es": "Vivo en Hawaiʻi desde hace muchos años. Estas islas son mi hogar."
       },
       {
         "de": "Ich begleite meine Gäste persönlich – von der individuellen Planung bis zur Zeit vor Ort – und lege großen Wert auf authentische Erlebnisse abseits von Massentourismus.",
-        "en": "I personally support my guests from the planning stage through their time on the islands, with a strong focus on authentic experiences away from mass tourism."
+        "en": "I personally support my guests from the planning stage through their time on the islands, with a strong focus on authentic experiences away from mass tourism.",
+        "es": "Acompaño personalmente a mis visitantes desde la planificación hasta su estancia en las islas, con especial atención a las experiencias auténticas alejadas del turismo de masas."
       },
       {
         "de": "Durch lokale Kontakte und eigene Erfahrung entstehen Reisen, die sich entspannt, stimmig und besonders anfühlen.",
-        "en": "With strong local connections and firsthand experience, I create journeys that feel relaxed, well-balanced, and truly special."
+        "en": "With strong local connections and firsthand experience, I create journeys that feel relaxed, well-balanced, and truly special.",
+        "es": "Gracias a mis contactos locales y a mi experiencia, preparo viajes tranquilos, equilibrados y especiales."
       },
       {
         "de": "Mein Anspruch ist es, Ihnen Sicherheit, Orientierung und echte Insider-Einblicke zu geben – damit Sie Hawaiʻi bewusst und in Ihrem eigenen Tempo erleben können.",
-        "en": "My goal is to provide clarity, confidence, and genuine local insight—so you can experience Hawaiʻi at your own pace."
+        "en": "My goal is to provide clarity, confidence, and genuine local insight—so you can experience Hawaiʻi at your own pace.",
+        "es": "Quiero darte orientación, tranquilidad y recomendaciones locales para que disfrutes de Hawaiʻi a tu ritmo."
       }
     ]
   },
-
   "cta": {
     "bg": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2073&q=80",
-    "title": { "de": "Möchten Sie lieber direkt sprechen?", "en": "Prefer to speak directly?" },
-    "desc": { "de": "Kostenloses Kennenlerngespräch(15 Min)", "en": "Free 15-minute intro call" }
+    "title": {
+      "de": "Möchten Sie lieber direkt sprechen?",
+      "en": "Prefer to speak directly?",
+      "es": "¿Prefieres que hablemos?"
+    },
+    "desc": {
+      "de": "Kostenloses Kennenlerngespräch(15 Min)",
+      "en": "Free 15-minute intro call",
+      "es": "Primera llamada gratuita de 15 minutos"
+    }
   },
-
   "legal": {
     "impressumPath": "/impressum",
     "privacyPath": "/datenschutz"

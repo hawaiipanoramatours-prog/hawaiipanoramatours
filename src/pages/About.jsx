@@ -1,3 +1,4 @@
+import { localize } from '../lib/localize'
 import { useOutletContext } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import * as Fi from 'react-icons/fi'
@@ -15,12 +16,14 @@ export function About() {
       >
         <div className="container mx-auto px-6 text-center">
           <h1 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6">
-            {L === 'en' ? 'About me' : 'Über mich'}
+            {localize(L, 'Über mich', 'About me', "Sobre mí")}
           </h1>
           <p className="font-poppins text-xl text-white/90 max-w-3xl mx-auto">
-            {L === 'en'
-              ? 'Get to know the person behind Hawaii Panorama Tours'
-              : 'Lernen Sie die Person hinter Hawaii Panorama Tours kennen'}
+            {localize(L,
+              'Lernen Sie die Person hinter Hawaii Panorama Tours kennen',
+              'Get to know the person behind Hawaii Panorama Tours',
+              "Conoce a la persona detrás de Hawaii Panorama Tours"
+            )}
           </p>
         </div>
       </motion.div>
@@ -35,11 +38,11 @@ export function About() {
             />
             <div>
               <h2 className="font-playfair text-3xl md:text-4xl font-bold text-gray-800 mb-6">
-                {L === 'en' ? a.headline.en : a.headline.de}
+                {a.headline[L] ?? (L === 'es' ? a.headline.en : a.headline.de)}
               </h2>
               {a.paras.map((p, i) => (
                 <p key={i} className="font-poppins text-gray-600 mb-4">
-                  {L === 'en' ? p.en : p.de}
+                  {p[L] ?? (L === 'es' ? p.en : p.de)}
                 </p>
               ))}
               <a
@@ -48,7 +51,7 @@ export function About() {
                 rel="noreferrer"
                 className="bg-turquoise text-white px-8 py-3 rounded-full font-poppins font-semibold inline-block"
               >
-                {L === 'en' ? "Let's connect!" : 'Lernen wir uns kennen!'}
+                {localize(L, 'Lernen wir uns kennen!', "Let's connect!", "¡Hablemos!")}
               </a>
             </div>
           </div>
@@ -60,11 +63,13 @@ export function About() {
             </div>
             <p className="font-poppins text-gray-600">
               <span className="font-playfair italic text-turquoise mr-1">
-                Travel with Aloha. Travel with Purpose.
+                {L === 'es' ? 'Viaja con aloha. Viaja con propósito.' : 'Travel with Aloha. Travel with Purpose.'}
               </span>
-              {L === 'en'
-                ? ' — on request, we spend a few quiet minutes giving back to the ʻāina during your tour, as part of our Mālama ʻĀina initiative.'
-                : ' — auf Wunsch nehmen wir uns während Ihrer Tour ein paar ruhige Minuten Zeit, um im Rahmen unserer Mālama-ʻĀina-Initiative der Insel etwas zurückzugeben.'}
+              {localize(L,
+                ' — auf Wunsch nehmen wir uns während Ihrer Tour ein paar ruhige Minuten Zeit, um im Rahmen unserer Mālama-ʻĀina-Initiative der Insel etwas zurückzugeben.',
+                ' — on request, we spend a few quiet minutes giving back to the ʻāina during your tour, as part of our Mālama ʻĀina initiative.',
+                " Si te apetece, durante el tour podemos dedicar unos minutos a cuidar la ʻāina como parte de nuestra iniciativa Mālama ʻĀina."
+              )}
             </p>
           </div>
         </div>

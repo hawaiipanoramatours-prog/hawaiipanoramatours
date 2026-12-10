@@ -3,7 +3,24 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import * as Fi from 'react-icons/fi'
 
-export default function Header({ content, lang = 'de' }) {
+function LanguageSelect({ lang, onChange }) {
+  return (
+    <div className="relative inline-flex self-start items-center font-poppins text-sm text-gray-700">
+      <select
+        aria-label={lang === 'es' ? 'Idioma' : 'Language'}
+        value={lang}
+        onChange={(event) => onChange(event.target.value)}
+        className="min-h-[44px] appearance-none rounded-md border border-gray-200 bg-white/80 py-2 pl-3 pr-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
+      >
+        <option value="en" lang="en">English</option>
+        <option value="es" lang="es">Español</option>
+      </select>
+      <Fi.FiChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 h-4 w-4" />
+    </div>
+  )
+}
+
+export default function Header({ content, lang = 'de', onLanguageChange }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const location = useLocation()
@@ -17,7 +34,7 @@ export default function Header({ content, lang = 'de' }) {
   if (!content) return null
 
   const renderNavItem = (n, mobile = false) => {
-    const label = n.name?.[lang] || n.name?.de
+    const label = n.name?.[lang] || n.name?.[lang === 'es' ? 'en' : 'de']
     const isExternal = n.path?.startsWith('http')
 
     const className = mobile
@@ -88,12 +105,17 @@ export default function Header({ content, lang = 'de' }) {
         </nav>
 
         <div className="flex items-center gap-4">
-          <div id="google_translate_element" className="google-translate-minimal" />
+          {onLanguageChange && (
+            <div className="hidden md:block">
+              <LanguageSelect lang={lang} onChange={onLanguageChange} />
+            </div>
+          )}
 
           <button
             onClick={() => setIsMobile((s) => !s)}
             className="md:hidden text-turquoise p-2"
-            aria-label="Menu"
+            aria-label={lang === 'es' ? 'Menú' : 'Menu'}
+            aria-expanded={isMobile}
           >
             {isMobile ? (
               <Fi.FiX className="w-6 h-6" />
@@ -108,6 +130,7 @@ export default function Header({ content, lang = 'de' }) {
         <div className="md:hidden mx-4 mb-4 bg-white rounded-lg shadow p-4">
           <nav className="flex flex-col gap-2">
             {content.header?.nav?.map((n) => renderNavItem(n, true))}
+            {onLanguageChange && <LanguageSelect lang={lang} onChange={onLanguageChange} />}
           </nav>
         </div>
       )}
