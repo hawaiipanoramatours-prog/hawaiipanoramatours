@@ -92,7 +92,7 @@ export function Hero({ content, lang = 'de' }) {
             </div>
             <aside className="max-w-lg mx-auto mb-7 font-poppins text-sm text-white/95">
               <p className="font-semibold">{lang === 'en' ? 'Still exploring your options?' : 'Sind Sie noch unentschlossen?'}</p>
-              <a href={content?.brand?.cta?.concierge || content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer" className="inline-block py-1 underline underline-offset-4">
+              <a href="https://booking.hawaiipanoramatours.com/concierge" target="_blank" rel="noreferrer" className="my-2 inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border-2 border-turquoise bg-gray-900/70 px-5 py-2.5 text-center font-semibold text-white transition hover:bg-turquoise hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {lang === 'en' ? 'Design your custom request →' : 'Individuelle Anfrage gestalten →'}
               </a>
               <p>{lang === 'en'
