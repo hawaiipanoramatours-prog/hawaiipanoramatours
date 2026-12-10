@@ -1,3 +1,4 @@
+import { localize } from '../lib/localize'
 import { motion } from 'framer-motion'
 import * as Fi from 'react-icons/fi'
 import SafeIcon from './SafeIcon'
@@ -6,7 +7,7 @@ import SafeIcon from './SafeIcon'
 const pick = (val, lang = 'de') => {
   if (!val) return ''
   if (typeof val === 'string') return val
-  return val?.[lang] || val?.de || ''
+  return val?.[lang] || val?.[lang === 'es' ? 'en' : 'de'] || ''
 }
 
 /* =========================================================
@@ -18,6 +19,7 @@ export function Hero({ content, lang = 'de' }) {
 
   const subtitleFallback = {
     de: 'Individuelle Oʻahu-Reiseplanung – optional private Guiding-Tage & vertrauenswürdige lokale Partner. Auf Deutsch, Englisch & Spanisch.',
+    es: 'Planificación personalizada en Oʻahu, con guía privado opcional y colaboradores locales de confianza.',
     en: 'Custom Oʻahu trip planning with optional private guiding and trusted local partners — in English, German & Spanish.',
   }
 
@@ -40,6 +42,16 @@ export function Hero({ content, lang = 'de' }) {
         'someone who truly takes the time to understand your travel style',
         'no group tours, bus tours or generic routes',
         'real local insight to discover places most visitors miss',
+      ],
+    },
+    es: {
+      title: 'Esto es para ti si buscas…',
+      good: [
+        'planificar sin estrés ni horas de búsqueda',
+        'una experiencia privada a tu medida',
+        'alguien que se tome el tiempo de entender tu forma de viajar',
+        'conocer la isla sin tours en grupo, autobuses ni rutas genéricas',
+        'consejos locales para descubrir lugares que la mayoría pasa por alto',
       ],
     },
   }
@@ -77,27 +89,45 @@ export function Hero({ content, lang = 'de' }) {
             </p>
 
             <p className="font-poppins text-sm md:text-base text-white/90 mb-4">
-              {lang === 'en' ? 'Every private tour includes your own guide, private transportation, and a custom itinerary.' : 'Bei jeder Privattour sind Ihr eigener Guide, privater Transport und eine individuell geplante Route enthalten.'}
+              {localize(lang,
+                'Bei jeder Privattour sind Ihr eigener Guide, privater Transport und eine individuell geplante Route enthalten.',
+                'Every private tour includes your own guide, private transportation, and a custom itinerary.',
+                "Cada tour privado incluye tu propio guía, transporte privado y un itinerario personalizado."
+              )}
             </p>
             <div className="font-poppins mb-5">
-              <p className="font-semibold">{lang === 'en' ? '1–3 guests · $550  |  4–6 guests · $750' : '1–3 Gäste · $550  |  4–6 Gäste · $750'}</p>
-              <p className="text-sm text-white/90">{lang === 'en' ? 'Per private group' : 'Pro privater Gruppe'}</p>
+              <p className="font-semibold">{localize(lang,
+                '1–3 Gäste · $550  |  4–6 Gäste · $750',
+                '1–3 guests · $550  |  4–6 guests · $750',
+                "1–3 personas · $550  |  4–6 personas · $750"
+              )}</p>
+              <p className="text-sm text-white/90">{localize(lang, 'Pro privater Gruppe', 'Per private group', "Por grupo privado")}</p>
             </div>
             <div className="flex flex-col items-center gap-1 mb-5 font-poppins">
               <a href={content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer"
                 className="inline-flex w-fit max-w-full min-h-[44px] items-center justify-center rounded-full bg-turquoise px-5 sm:px-6 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-white">
-                {lang === 'en' ? 'Book Your Private Tour' : 'Private Tour buchen'}
+                {localize(lang, 'Private Tour buchen', 'Book Your Private Tour', "Reserva tu tour privado")}
               </a>
-              <p className="text-sm text-white/90">{lang === 'en' ? 'Check dates & availability' : 'Termine und Verfügbarkeit prüfen'}</p>
+              <p className="text-sm text-white/90">{localize(lang, 'Termine und Verfügbarkeit prüfen', 'Check dates & availability', "Consulta fechas y disponibilidad")}</p>
             </div>
             <aside className="max-w-lg mx-auto mb-7 font-poppins text-sm text-white/95">
-              <p className="font-semibold">{lang === 'en' ? 'Still exploring your options?' : 'Sind Sie noch unentschlossen?'}</p>
+              <p className="font-semibold">{localize(lang,
+                'Sind Sie noch unentschlossen?',
+                'Still exploring your options?',
+                "¿Aún estás explorando tus opciones?"
+              )}</p>
               <a href="https://booking.hawaiipanoramatours.com/concierge" target="_blank" rel="noreferrer" className="my-2 inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border-2 border-turquoise bg-gray-900/70 px-5 py-2.5 text-center font-semibold text-white transition hover:bg-turquoise hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                {lang === 'en' ? 'Design your custom request →' : 'Individuelle Anfrage gestalten →'}
+                {localize(lang,
+                  'Individuelle Anfrage gestalten →',
+                  'Design your custom request →',
+                  "Envía una solicitud personalizada →"
+                )}
               </a>
-              <p>{lang === 'en'
-                ? 'Tell our AI concierge what you have in mind, and we will put together your custom tour. No obligation to book.'
-                : 'Erzählen Sie unserem KI-Concierge, was Sie sich wünschen – wir stellen daraus Ihre individuelle Tour zusammen. Die Anfrage ist unverbindlich.'}</p>
+              <p>{localize(lang,
+                'Erzählen Sie unserem KI-Concierge, was Sie sich wünschen – wir stellen daraus Ihre individuelle Tour zusammen. Die Anfrage ist unverbindlich.',
+                'Tell our AI concierge what you have in mind, and we will put together your custom tour. No obligation to book.',
+                "Cuéntale a nuestro asistente virtual qué tienes en mente y prepararemos un tour a tu medida. Sin compromiso de reserva."
+              )}</p>
             </aside>
 
             {/* Trust Block */}
@@ -233,12 +263,14 @@ export function ServicesSection({ content, lang = 'de' }) {
           viewport={{ once: true }}
         >
           <h2 className="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            {lang === 'en' ? 'My services' : 'Meine Leistungen'}
+            {localize(lang, 'Meine Leistungen', 'My services', "Mis servicios")}
           </h2>
           <p className="font-poppins text-xl text-gray-600 max-w-2xl mx-auto">
-            {lang === 'en'
-              ? 'Choose the service that fits you best'
-              : 'Wählen Sie den Service, der perfekt zu Ihnen passt'}
+            {localize(lang,
+              'Wählen Sie den Service, der perfekt zu Ihnen passt',
+              'Choose the service that fits you best',
+              "Elige el servicio que mejor se adapte a ti"
+            )}
           </p>
         </motion.div>
 
@@ -273,7 +305,7 @@ export function ServicesSection({ content, lang = 'de' }) {
                 </div>
 
                 <ul className="space-y-2 mb-6">
-                  {(s.features?.[lang] || s.features?.de || []).map((f, idx) => (
+                  {(s.features?.[lang] || s.features?.[lang === 'es' ? 'en' : 'de'] || []).map((f, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-gray-700">
                       <span className="mt-[2px] text-turquoise">
                         <Fi.FiCheck className="w-4 h-4" />
@@ -288,19 +320,15 @@ export function ServicesSection({ content, lang = 'de' }) {
     href={
       i < 2
         ? (content?.brand?.cta?.booking || '#')
-        : (content?.brand?.cta?.inquiry?.[lang] || content?.brand?.cta?.inquiry?.de || '#')
+        : (content?.brand?.cta?.inquiry?.[lang === 'es' ? 'en' : lang] || content?.brand?.cta?.inquiry?.de || '#')
     }
     target="_blank"
     rel="noreferrer"
     className="w-full bg-turquoise hover:bg-turquoise/90 text-white py-3 px-6 rounded-full font-poppins font-semibold block text-center"
   >
     {i < 2
-      ? lang === 'en'
-        ? 'Book now'
-        : 'Jetzt buchen'
-      : lang === 'en'
-        ? 'Plan your experience'
-        : 'Plan anfragen'}
+      ? localize(lang, 'Jetzt buchen', 'Book now', "Reserva ahora")
+      : localize(lang, 'Plan anfragen', 'Plan your experience', "Planifica tu experiencia")}
   </a>
 </div>
               </motion.div>
@@ -331,12 +359,14 @@ export function Offerings({ content, lang = 'de' }) {
           viewport={{ once: true }}
         >
           <h2 className="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            {lang === 'en' ? 'What I offer' : 'Meine Angebote'}
+            {localize(lang, 'Meine Angebote', 'What I offer', "Qué te ofrezco")}
           </h2>
           <p className="font-poppins text-xl text-gray-600 max-w-2xl mx-auto">
-            {lang === 'en'
-              ? 'Comprehensive services for a perfect trip'
-              : 'Umfassende Services für Ihr perfektes Hawaii-Erlebnis'}
+            {localize(lang,
+              'Umfassende Services für Ihr perfektes Hawaii-Erlebnis',
+              'Comprehensive services for a perfect trip',
+              "Todo lo que necesitas para disfrutar tu viaje"
+            )}
           </p>
         </motion.div>
 
@@ -373,12 +403,12 @@ export function Offerings({ content, lang = 'de' }) {
    ========================================================= */
 export function Gallery({ lang = 'de' }) {
   const images = [
-    { src: '/Gallery1.JPG', alt: { de: 'Kunden auf Hawaii Tour 1', en: 'Guests on Hawai‘i tour 1' } },
-    { src: '/Gallery2.jpg', alt: { de: 'Kunden auf Hawaii Tour 2', en: 'Guests on Hawai‘i tour 2' } },
-    { src: '/image000000.jpg', alt: { de: 'Kunden auf Hawaii Tour 3', en: 'Guests on Hawai‘i tour 3' } },
-    { src: '/Gallery4.jpg', alt: { de: 'Kunden auf Hawaii Tour 4', en: 'Guests on Hawai‘i tour 4' } },
-    { src: '/Gallery5.jpg', alt: { de: 'Kunden auf Hawaii Tour 5', en: 'Guests on Hawai‘i tour 5' } },
-    { src: '/Gallery6.JPG', alt: { de: 'Kunden auf Hawaii Tour 6', en: 'Guests on Hawai‘i tour 6' } },
+    { src: '/Gallery1.JPG', alt: { de: 'Kunden auf Hawaii Tour 1', en: 'Guests on Hawai‘i tour 1', es: 'Visitantes en un tour por Hawaiʻi 1' } },
+    { src: '/Gallery2.jpg', alt: { de: 'Kunden auf Hawaii Tour 2', en: 'Guests on Hawai‘i tour 2', es: 'Visitantes en un tour por Hawaiʻi 2' } },
+    { src: '/image000000.jpg', alt: { de: 'Kunden auf Hawaii Tour 3', en: 'Guests on Hawai‘i tour 3', es: 'Visitantes en un tour por Hawaiʻi 3' } },
+    { src: '/Gallery4.jpg', alt: { de: 'Kunden auf Hawaii Tour 4', en: 'Guests on Hawai‘i tour 4', es: 'Visitantes en un tour por Hawaiʻi 4' } },
+    { src: '/Gallery5.jpg', alt: { de: 'Kunden auf Hawaii Tour 5', en: 'Guests on Hawai‘i tour 5', es: 'Visitantes en un tour por Hawaiʻi 5' } },
+    { src: '/Gallery6.JPG', alt: { de: 'Kunden auf Hawaii Tour 6', en: 'Guests on Hawai‘i tour 6', es: 'Visitantes en un tour por Hawaiʻi 6' } },
   ]
 
   return (
@@ -392,9 +422,11 @@ export function Gallery({ lang = 'de' }) {
           viewport={{ once: true }}
         >
           <h2 className="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            {lang === 'en'
-              ? 'Hawai‘i moments & guest impressions'
-              : 'Hawaii-Momente & Gäste-Impressionen'}
+            {localize(lang,
+              'Hawaii-Momente & Gäste-Impressionen',
+              'Hawai‘i moments & guest impressions',
+              "Momentos en Hawaiʻi con nuestros visitantes"
+            )}
           </h2>
         </motion.div>
 
@@ -441,7 +473,7 @@ export function Testimonials({ content, lang = 'de' }) {
           viewport={{ once: true }}
         >
           <h2 className="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            {lang === 'en' ? 'What my guests say' : 'Was meine Gäste sagen'}
+            {localize(lang, 'Was meine Gäste sagen', 'What my guests say', "Lo que dicen mis visitantes")}
           </h2>
         </motion.div>
 
@@ -504,6 +536,14 @@ export function MalamaAina({ lang = 'de' }) {
       badge: "Always optional · won't cut into your tour time",
       tagline: 'Travel with Aloha. Travel with Purpose.',
       imgAlt: 'Caring for the ʻāina',
+    },
+    es: {
+      eyebrow: 'Mālama ʻĀina',
+      title: 'Cuidar la isla que nos acoge',
+      text: 'Visitar Hawaiʻi también es una oportunidad para aportar algo a la isla. Si te apetece, podemos echar una mano unos minutos en una playa o un mirador durante el recorrido, como un pequeño mahalo a la isla que nos acoge.',
+      badge: 'Siempre opcional · sin reducir el tiempo de tu tour',
+      tagline: 'Viaja con aloha. Viaja con propósito.',
+      imgAlt: 'Cuidando la ʻāina',
     },
   }
 
@@ -606,14 +646,14 @@ export function ContactCTA({ content, lang = 'de' }) {
               rel="noreferrer"
               className="bg-white text-turquoise px-8 py-4 rounded-full font-poppins font-semibold text-lg"
             >
-              {lang === 'en' ? 'Book a call' : 'Jetzt Termin buchen'}
+              {localize(lang, 'Jetzt Termin buchen', 'Book a call', "Agenda una llamada")}
             </a>
 
             <a
               href={`mailto:${content?.brand?.social?.email || ''}`}
               className="border-2 border-white text-white px-8 py-4 rounded-full font-poppins font-semibold text-lg"
             >
-              {lang === 'en' ? 'Email me' : 'E-Mail schreiben'}
+              {localize(lang, 'E-Mail schreiben', 'Email me', "Escríbeme")}
             </a>
           </div>
         </motion.div>
@@ -645,9 +685,11 @@ export function Footer({ content, lang = 'de' }) {
             </div>
 
             <p className="font-poppins text-gray-300 mb-4">
-              {lang === 'en'
-                ? 'Authentic Hawai‘i experiences with personal support.'
-                : 'Authentische Hawaii-Erlebnisse mit persönlicher Betreuung.'}
+              {localize(lang,
+                'Authentische Hawaii-Erlebnisse mit persönlicher Betreuung.',
+                'Authentic Hawai‘i experiences with personal support.',
+                "Experiencias auténticas en Hawaiʻi con atención personalizada."
+              )}
             </p>
 
             <div className="flex gap-4">
@@ -678,27 +720,27 @@ export function Footer({ content, lang = 'de' }) {
 
           <div>
             <h3 className="font-playfair text-lg font-semibold mb-4">
-              {lang === 'en' ? 'Navigation' : 'Navigation'}
+              {localize(lang, 'Navigation', 'Navigation', "Navegación")}
             </h3>
             <ul className="space-y-2 font-poppins">
               <li>
                 <a href="/" className="text-gray-300 hover:text-turquoise">
-                  {lang === 'en' ? 'Home' : 'Home'}
+                  {localize(lang, 'Home', 'Home', "Inicio")}
                 </a>
               </li>
               <li>
                 <a href="/services" className="text-gray-300 hover:text-turquoise">
-                  {lang === 'en' ? 'Services' : 'Dienstleistungen'}
+                  {localize(lang, 'Dienstleistungen', 'Services', "Servicios")}
                 </a>
               </li>
               <li>
                 <a href="/about" className="text-gray-300 hover:text-turquoise">
-                  {lang === 'en' ? 'About' : 'Über mich'}
+                  {localize(lang, 'Über mich', 'About', "Sobre mí")}
                 </a>
               </li>
               <li>
                 <a href="/contact" className="text-gray-300 hover:text-turquoise">
-                  {lang === 'en' ? 'Contact' : 'Kontakt'}
+                  {localize(lang, 'Kontakt', 'Contact', "Contacto")}
                 </a>
               </li>
             </ul>
@@ -706,7 +748,7 @@ export function Footer({ content, lang = 'de' }) {
 
           <div>
             <h3 className="font-playfair text-lg font-semibold mb-4">
-              {lang === 'en' ? 'Contact' : 'Kontakt'}
+              {localize(lang, 'Kontakt', 'Contact', "Contacto")}
             </h3>
             <div className="space-y-2 font-poppins text-gray-300">
               <p>{content?.brand?.social?.email}</p>
@@ -721,7 +763,7 @@ export function Footer({ content, lang = 'de' }) {
                 rel="noreferrer"
                 className="bg-turquoise text-white px-4 py-2 rounded-lg font-poppins text-sm"
               >
-                {lang === 'en' ? 'Request' : 'Anfragen'}
+                {localize(lang, 'Anfragen', 'Request', "Enviar una solicitud")}
               </a>
             </div>
           </div>
@@ -730,15 +772,15 @@ export function Footer({ content, lang = 'de' }) {
         <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="flex gap-6 font-poppins text-sm text-gray-400 mb-4 md:mb-0">
             <a href={content?.legal?.impressumPath} className="hover:text-turquoise">
-              {lang === 'en' ? 'Imprint' : 'Impressum'}
+              {localize(lang, 'Impressum', 'Imprint', "Aviso legal")}
             </a>
             <a href={content?.legal?.privacyPath} className="hover:text-turquoise">
-              {lang === 'en' ? 'Privacy policy' : 'Datenschutz'}
+              {localize(lang, 'Datenschutz', 'Privacy policy', "Política de privacidad")}
             </a>
           </div>
 
           <p className="font-poppins text-sm text-gray-400">
-            {lang === 'en' ? 'With Aloha from Hawai‘i 🌺' : 'Mit Aloha von Hawaii 🌺'}
+            {localize(lang, 'Mit Aloha von Hawaii 🌺', 'With Aloha from Hawai‘i 🌺', "Con aloha desde Hawaiʻi 🌺")}
           </p>
         </div>
       </div>
