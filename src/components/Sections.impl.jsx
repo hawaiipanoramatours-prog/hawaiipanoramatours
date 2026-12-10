@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import * as Fi from 'react-icons/fi'
 import SafeIcon from './SafeIcon'
 
+const introCallUrl = 'https://calendly.com/hawaiipanoramatours/1'
+
 /* helper: supports strings OR {de,en,es} */
 const pick = (val, lang = 'de') => {
   if (!val) return ''
@@ -123,11 +125,22 @@ export function Hero({ content, lang = 'de' }) {
                   "Envía una solicitud personalizada →"
                 )}
               </a>
-              <p>{localize(lang,
-                'Erzählen Sie unserem KI-Concierge, was Sie sich wünschen – wir stellen daraus Ihre individuelle Tour zusammen. Die Anfrage ist unverbindlich.',
-                'Tell our AI concierge what you have in mind, and we will put together your custom tour. No obligation to book.',
-                "Cuéntale a nuestro asistente virtual qué tienes en mente y prepararemos un tour a tu medida. Sin compromiso de reserva."
-              )}</p>
+              <p>
+                {localize(lang, 'Lieber persönlich sprechen?', 'Prefer to talk it through?', '¿Prefieres hablarlo?')}{' '}
+                <a
+                  href={introCallUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium underline underline-offset-4 transition hover:text-turquoise focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  {localize(
+                    lang,
+                    'Zum kurzen Kennenlerngespräch.',
+                    'Let’s start with a quick call.',
+                    'Empecemos con una breve llamada.'
+                  )}
+                </a>
+              </p>
             </aside>
 
             {/* Trust Block */}
@@ -641,7 +654,7 @@ export function ContactCTA({ content, lang = 'de' }) {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
-              href="https://calendly.com/hawaiipanoramatours/1"
+              href={introCallUrl}
               target="_blank"
               rel="noreferrer"
               className="bg-white text-turquoise px-8 py-4 rounded-full font-poppins font-semibold text-lg"
