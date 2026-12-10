@@ -3,17 +3,30 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import * as Fi from 'react-icons/fi'
 
+const germanHomepage = 'https://www.hawaiipanoramatours.de/'
+
 function LanguageSelect({ lang, onChange }) {
+  function handleLanguageChange(event) {
+    const language = event.target.value
+    if (language === 'de') {
+      window.location.assign(germanHomepage)
+      return
+    }
+
+    onChange(language)
+  }
+
   return (
     <div className="relative inline-flex self-start items-center font-poppins text-sm text-gray-700">
       <select
         aria-label={lang === 'es' ? 'Idioma' : 'Language'}
         value={lang}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={handleLanguageChange}
         className="min-h-[44px] appearance-none rounded-md border border-gray-200 bg-white/80 py-2 pl-3 pr-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
       >
         <option value="en" lang="en">English</option>
         <option value="es" lang="es">Español</option>
+        <option value="de" lang="de">Deutsch</option>
       </select>
       <Fi.FiChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 h-4 w-4" />
     </div>
