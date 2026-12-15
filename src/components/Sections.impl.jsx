@@ -99,14 +99,14 @@ export function Hero({ content, lang = 'de' }) {
             </p>
             <div className="font-poppins mb-5">
               <p className="font-semibold">{localize(lang,
-                '1–3 Gäste · $550  |  4–6 Gäste · $750',
-                '1–3 guests · $550  |  4–6 guests · $750',
-                "1–3 personas · $550  |  4–6 personas · $750"
+                '1–4 Gäste · $550  |  5–6 Gäste · $750',
+                '1–4 guests · $550  |  5–6 guests · $750',
+                "1–4 personas · $550  |  5–6 personas · $750"
               )}</p>
               <p className="text-sm text-white/90">{localize(lang, 'Pro privater Gruppe', 'Per private group', "Por grupo privado")}</p>
             </div>
             <div className="flex flex-col items-center gap-1 mb-5 font-poppins">
-              <a href={content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer"
+              <a id="hpt-book-tour" href={content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer"
                 className="inline-flex w-fit max-w-full min-h-[44px] items-center justify-center rounded-full bg-turquoise px-5 sm:px-6 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-white">
                 {localize(lang, 'Private Tour buchen', 'Book Your Private Tour', "Reserva tu tour privado")}
               </a>
@@ -118,7 +118,7 @@ export function Hero({ content, lang = 'de' }) {
                 'Still exploring your options?',
                 "¿Aún estás explorando tus opciones?"
               )}</p>
-              <a href="https://booking.hawaiipanoramatours.com/concierge" target="_blank" rel="noreferrer" className="my-2 inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border-2 border-turquoise bg-gray-900/70 px-5 py-2.5 text-center font-semibold text-white transition hover:bg-turquoise hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <a id="hpt-custom-request" href="https://booking.hawaiipanoramatours.com/concierge" target="_blank" rel="noreferrer" className="my-2 inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border-2 border-turquoise bg-gray-900/70 px-5 py-2.5 text-center font-semibold text-white transition hover:bg-turquoise hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {localize(lang,
                   'Individuelle Anfrage gestalten →',
                   'Design your custom request →',
