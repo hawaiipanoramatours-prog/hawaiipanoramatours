@@ -751,6 +751,11 @@ export function Footer({ content, lang = 'de' }) {
                 </a>
               </li>
               <li>
+                <a href={linkFor('guides',lang)} className="text-gray-300 hover:text-turquoise">
+                  {labels[lang].guides}
+                </a>
+              </li>
+              <li>
                 <a href={linkFor('about',lang)} className="text-gray-300 hover:text-turquoise">
                   {localize(lang, 'Über mich', 'About', "Sobre mí")}
                 </a>

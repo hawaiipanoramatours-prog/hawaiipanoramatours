@@ -54,7 +54,7 @@ export default function Header({ content, lang = 'de', onLanguageChange }) {
             ? 'text-turquoise bg-turquoise/10'
             : 'text-gray-700 hover:bg-gray-50'
         }`
-      : `font-poppins text-sm ${
+      : `font-poppins text-sm whitespace-nowrap ${
           !isExternal && location.pathname === n.path
             ? 'text-turquoise'
             : 'text-gray-700 hover:text-turquoise'
@@ -111,7 +111,7 @@ export default function Header({ content, lang = 'de', onLanguageChange }) {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-5">
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-5">
           {navigation.map((n) => renderNavItem(n))}
         </nav>
 

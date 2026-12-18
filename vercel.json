@@ -4,6 +4,26 @@
       "source": "/book",
       "destination": "https://booking.hawaiipanoramatours.com/",
       "permanent": false
+    },
+    {
+      "source": "/guides",
+      "destination": "/oahu-travel-tips",
+      "permanent": false
+    },
+    {
+      "source": "/reisetipps",
+      "destination": "/oahu-reisetipps",
+      "permanent": false
+    },
+    {
+      "source": "/es/guias",
+      "destination": "/es/consejos-de-viaje-oahu",
+      "permanent": false
+    },
+    {
+      "source": "/de/reisetipps",
+      "destination": "/de/oahu-reisetipps",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -48,7 +68,7 @@
       "destination": "/market-pages/de-contact.html"
     },
     {
-      "source": "/reisetipps",
+      "source": "/oahu-reisetipps",
       "has": [
         {
           "type": "host",
@@ -84,7 +104,7 @@
       "destination": "/market-pages/es-contact.html"
     },
     {
-      "source": "/es/guias",
+      "source": "/es/consejos-de-viaje-oahu",
       "destination": "/market-pages/es-guides.html"
     },
     {
@@ -108,7 +128,7 @@
       "destination": "/market-pages/en-contact.html"
     },
     {
-      "source": "/guides",
+      "source": "/oahu-travel-tips",
       "destination": "/market-pages/en-guides.html"
     },
     {

@@ -3,8 +3,8 @@ import { labels, linkFor, rateLabel, metadata } from '../lib/markets'
 
 const copy = {
   en: {
-    heading: 'Plan your day on Oʻahu',
-    intro: 'Start with the people coming along. What would make a day together feel just right?',
+    byline: 'From your local guide, Nasia',
+    intro: 'How much walking will there be? What will your group pay? Start with the question that matters most for your day on Oʻahu.',
 
     lead: 'Traveling with limited mobility or simply prefer less walking? Tell me what you’d love to see. We’ll plan shorter walks, scenic drives and time to rest along the way.',
     questions: [
@@ -17,11 +17,11 @@ const copy = {
     ask: 'Can we take the tour in Spanish or German?',
     askText: 'Yes. Choose English, German or Spanish for your tour, independently of the language you’re reading now.',
     note: 'Send your dates and preferences. Please wait for confirmation of vehicle fit and stop access before booking.',
-    related: 'More Oʻahu guides', explore: 'Explore', back: 'All guides',
+    related: 'More Oʻahu travel tips', explore: 'Explore', back: 'All travel tips',
   },
   de: {
-    heading: 'Ihr Tag auf Oʻahu',
-    intro: 'Wer kommt mit? Planen Sie eine Inseltour, bei der alle gern dabei sind.',
+    byline: 'Von Nasia, Ihrer Reiseleiterin vor Ort',
+    intro: 'Wie weit müssen Sie laufen? Was kostet die Tour für Ihre Gruppe? Hier finden Sie Antworten für Ihren Tag auf Oʻahu.',
 
     lead: 'Sie reisen mit eingeschränkter Mobilität oder möchten weniger laufen? Wir planen gemeinsam eine Route mit kurzen Wegen, schönen Ausblicken und Zeit für Pausen.',
     questions: [
@@ -37,8 +37,8 @@ const copy = {
     related: 'Weitere Reisetipps', explore: 'Mehr erfahren', back: 'Alle Reisetipps',
   },
   es: {
-    heading: 'Planifica tu día en Oʻahu',
-    intro: 'Piensa en las personas que viajan contigo. ¿Cómo sería un día que todos puedan disfrutar?',
+    byline: 'De Nasia, tu guía local',
+    intro: '¿Cuánto tendrás que caminar? ¿Cuánto pagará tu grupo? Empieza por lo que más te interesa para tu día en Oʻahu.',
 
     lead: '¿Viajas con movilidad reducida o prefieres caminar menos? Cuéntame qué lugares te gustaría conocer. Podemos combinar recorridos en vehículo, caminatas cortas y tiempo para descansar.',
     questions: [
@@ -51,7 +51,7 @@ const copy = {
     ask: '¿El tour se realiza en español?',
     askText: 'Sí. Puedes elegir español, inglés o alemán, independientemente del idioma de esta página.',
     note: 'Envíame tus fechas y preferencias. Antes de reservar, espera mi confirmación sobre el vehículo y el acceso a las paradas.',
-    related: 'Más guías de Oʻahu', explore: 'Ver detalles', back: 'Todas las guías',
+    related: 'Más consejos para visitar Oʻahu', explore: 'Ver detalles', back: 'Todos los consejos de viaje',
   },
 }
 
@@ -85,8 +85,8 @@ export default function Guides({ pace = false }) {
         <div className="relative isolate overflow-hidden rounded-3xl bg-teal-950 px-6 py-12 text-white sm:p-16">
           <img src={'/' + content.hero.bg.replace(/^\//,'')} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-950/80 to-teal-950/50" />
-          <p className="text-sm font-semibold uppercase tracking-widest text-teal-100">{l.guides}</p>
-          <h1 className="my-5 max-w-2xl font-playfair text-4xl font-bold leading-tight sm:text-6xl">{pace ? metadata.pace[lang][0] : t.heading}</h1>
+          <p className="text-sm font-semibold uppercase tracking-widest text-teal-100">{pace ? l.guides : t.byline}</p>
+          <h1 className="my-5 max-w-2xl font-playfair text-4xl font-bold leading-tight sm:text-6xl">{pace ? metadata.pace[lang][0] : l.guides}</h1>
           {pace && <p className="mb-3 text-xl font-semibold text-teal-100">{l.invitation}</p>}
           <p className="max-w-xl text-lg">{pace ? t.lead : t.intro}</p>
         </div>
