@@ -684,10 +684,10 @@ export function ContactCTA({ content, lang = 'de' }) {
    ========================================================= */
 export function Footer({ content, lang = 'de' }) {
   return (
-    <footer className="bg-gray-800 text-white py-12">
+    <footer className="bg-gray-800 text-white py-12 [overflow-wrap:anywhere]">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[2fr_1fr_1.4fr] gap-8">
+          <div className="md:col-span-2 xl:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-12 h-12 rounded-full overflow-hidden">
                 <img
