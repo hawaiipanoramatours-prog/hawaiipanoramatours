@@ -22,23 +22,20 @@ try {
   /* never block the site */
 }
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <App />,
-    children: [
-      { index: true, element: <Home /> },
-      { path: 'about', element: <About /> },
-      { path: 'contact', element: <Contact /> },
-      { path: 'services', element: <Services /> },
-      { path: 'book', element: <Booking /> },
+import { pathFor, isPreview } from './lib/markets'
+import Guides from './pages/Guides'
 
-      // ✨ Neu hinzugefügt:
-      { path: 'impressum', element: <Impressum /> },
-      { path: 'datenschutz', element: <Datenschutz /> },
-    ],
-  },
-])
+const pages = {
+  home: <Home />, services: <Services />, contact: <Contact />, about: <About />,
+  book: <Booking />, impressum: <Impressum />, datenschutz: <Datenschutz />,
+  guides: <Guides />, pace: <Guides pace />,
+}
+const routes = Object.entries(pages).flatMap(([page, element]) => {
+  const paths = new Set(['en', 'es', 'de'].map(lang => pathFor(page, lang)))
+  if (isPreview(window.location.hostname)) paths.add('/de' + pathFor(page, 'de'))
+  return [...paths].map(path => ({ path, element, handle: { page } }))
+})
+const router = createBrowserRouter([{ path: '/', element: <App />, children: routes }])
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

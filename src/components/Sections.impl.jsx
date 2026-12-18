@@ -1,3 +1,4 @@
+import { labels, linkFor, rateLabel } from '../lib/markets'
 import { localize } from '../lib/localize'
 import { motion } from 'framer-motion'
 import * as Fi from 'react-icons/fi'
@@ -17,7 +18,7 @@ const pick = (val, lang = 'de') => {
    ========================================================= */
 export function Hero({ content, lang = 'de' }) {
   const h = content?.hero || {}
-  const bg = h.bg
+  const bg = h.bg && !/^(?:https?:|\/)/.test(h.bg) ? '/' + h.bg : h.bg
 
   const subtitleFallback = {
     de: 'Individuelle Oʻahu-Reiseplanung – optional private Guiding-Tage & vertrauenswürdige lokale Partner. Auf Deutsch, Englisch & Spanisch.',
@@ -98,19 +99,16 @@ export function Hero({ content, lang = 'de' }) {
               )}
             </p>
             <div className="font-poppins mb-5">
-              <p className="font-semibold">{localize(lang,
-                '1–4 Gäste · $550  |  5–6 Gäste · $750',
-                '1–4 guests · $550  |  5–6 guests · $750',
-                "1–4 personas · $550  |  5–6 personas · $750"
-              )}</p>
+              <p className="font-semibold">{[rateLabel(0, lang), rateLabel(1, lang)].join(' | ')}</p>
               <p className="text-sm text-white/90">{localize(lang, 'Pro privater Gruppe', 'Per private group', "Por grupo privado")}</p>
+              <p className="mt-2 text-sm font-medium text-white">{labels[lang].promise}</p>
             </div>
             <div className="flex flex-col items-center gap-1 mb-5 font-poppins">
               <a id="hpt-book-tour" href={content?.brand?.cta?.booking || '/book'} target="_blank" rel="noreferrer"
                 className="inline-flex w-fit max-w-full min-h-[44px] items-center justify-center rounded-full bg-turquoise px-5 sm:px-6 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-white">
                 {localize(lang, 'Private Tour buchen', 'Book Your Private Tour', "Reserva tu tour privado")}
               </a>
-              <p className="text-sm text-white/90">{localize(lang, 'Termine und Verfügbarkeit prüfen', 'Check dates & availability', "Consulta fechas y disponibilidad")}</p>
+              <p className="text-sm text-white/90">{labels[lang].book}</p>
             </div>
             <aside className="max-w-lg mx-auto mb-7 font-poppins text-sm text-white/95">
               <p className="font-semibold">{localize(lang,
@@ -120,9 +118,9 @@ export function Hero({ content, lang = 'de' }) {
               )}</p>
               <a id="hpt-custom-request" href="https://booking.hawaiipanoramatours.com/concierge" target="_blank" rel="noreferrer" className="my-2 inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border-2 border-turquoise bg-gray-900/70 px-5 py-2.5 text-center font-semibold text-white transition hover:bg-turquoise hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {localize(lang,
-                  'Individuelle Anfrage gestalten →',
+                  'Individuelle Anfrage (Chat auf Englisch) →',
                   'Design your custom request →',
-                  "Envía una solicitud personalizada →"
+                  "Solicitud personalizada (chat en inglés) →"
                 )}
               </a>
               <p>
@@ -142,7 +140,12 @@ export function Hero({ content, lang = 'de' }) {
                 </a>
               </p>
             </aside>
-
+            <p className="mb-6 text-sm">
+              {lang !== 'en' && <><a className="inline-block py-3 underline underline-offset-4" href={linkFor('contact',lang)}>{lang === 'de' ? 'Auf Deutsch anfragen' : 'Consultar en español'}</a><span aria-hidden="true"> · </span></>}
+              <a className="inline-block py-3 underline underline-offset-4" href={linkFor('pace',lang)}>{labels[lang].pace}</a>
+              <span aria-hidden="true"> · </span>
+              <a className="inline-block py-3 underline underline-offset-4" href={linkFor('guides',lang)}>{labels[lang].guides}</a>
+            </p>
             {/* Trust Block */}
             <div className="mx-auto max-w-md sm:max-w-lg text-left mb-9">
               <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm p-5">
@@ -261,14 +264,14 @@ export function HowItWorks({ content, lang = 'de' }) {
    SERVICESSECTION (keep name because Home.jsx imports it)
    Uses your JSON: content.services
    ========================================================= */
-export function ServicesSection({ content, lang = 'de' }) {
+export function ServicesSection({ content, lang = 'de', hideTitle = false }) {
   const services = content?.services || []
   if (!services.length) return null
 
   return (
     <section id="services" className="py-20 bg-white">
       <div className="container mx-auto px-6">
-        <motion.div
+        {!hideTitle && <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -285,7 +288,7 @@ export function ServicesSection({ content, lang = 'de' }) {
               "Elige el servicio que mejor se adapte a ti"
             )}
           </p>
-        </motion.div>
+        </motion.div>}
 
         <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {services.map((s, i) => {
@@ -303,17 +306,17 @@ export function ServicesSection({ content, lang = 'de' }) {
                   <SafeIcon icon={Icon} className="w-8 h-8 text-white" />
                 </div>
 
-                <h3 className="font-playfair text-2xl font-semibold text-gray-800 mb-3">
+                <h2 className="font-playfair text-2xl font-semibold text-gray-800 mb-3">
                   {pick(s.title, lang)}
-                </h3>
+                </h2>
 
                 <p className="font-poppins text-gray-600 mb-4">
                   {pick(s.desc, lang)}
                 </p>
 
                 <div className="mb-6">
-                  <span className="font-playfair text-3xl font-bold text-turquoise">
-                    {pick(s.price, lang)}
+                  <span className="font-playfair text-2xl font-bold text-teal-800">
+                    {i < 2 ? rateLabel(i,lang) : pick(s.price,lang)}
                   </span>
                 </div>
 
@@ -333,14 +336,14 @@ export function ServicesSection({ content, lang = 'de' }) {
     href={
       i < 2
         ? (content?.brand?.cta?.booking || '#')
-        : (content?.brand?.cta?.inquiry?.[lang === 'es' ? 'en' : lang] || content?.brand?.cta?.inquiry?.de || '#')
+        : linkFor('contact',lang)
     }
     target="_blank"
     rel="noreferrer"
-    className="w-full bg-turquoise hover:bg-turquoise/90 text-white py-3 px-6 rounded-full font-poppins font-semibold block text-center"
+    className="w-full bg-turquoise hover:bg-turquoise/90 text-gray-900 py-3 px-6 rounded-full font-poppins font-semibold block text-center"
   >
     {i < 2
-      ? localize(lang, 'Jetzt buchen', 'Book now', "Reserva ahora")
+      ? labels[lang].book
       : localize(lang, 'Plan anfragen', 'Plan your experience', "Planifica tu experiencia")}
   </a>
 </div>
@@ -737,22 +740,22 @@ export function Footer({ content, lang = 'de' }) {
             </h3>
             <ul className="space-y-2 font-poppins">
               <li>
-                <a href="/" className="text-gray-300 hover:text-turquoise">
+                <a href={linkFor('home',lang)} className="text-gray-300 hover:text-turquoise">
                   {localize(lang, 'Home', 'Home', "Inicio")}
                 </a>
               </li>
               <li>
-                <a href="/services" className="text-gray-300 hover:text-turquoise">
+                <a href={linkFor('services',lang)} className="text-gray-300 hover:text-turquoise">
                   {localize(lang, 'Dienstleistungen', 'Services', "Servicios")}
                 </a>
               </li>
               <li>
-                <a href="/about" className="text-gray-300 hover:text-turquoise">
+                <a href={linkFor('about',lang)} className="text-gray-300 hover:text-turquoise">
                   {localize(lang, 'Über mich', 'About', "Sobre mí")}
                 </a>
               </li>
               <li>
-                <a href="/contact" className="text-gray-300 hover:text-turquoise">
+                <a href={linkFor('contact',lang)} className="text-gray-300 hover:text-turquoise">
                   {localize(lang, 'Kontakt', 'Contact', "Contacto")}
                 </a>
               </li>
@@ -771,7 +774,7 @@ export function Footer({ content, lang = 'de' }) {
 
             <div className="mt-4">
               <a
-                href={content?.brand?.cta?.booking}
+                href={linkFor('contact',lang)}
                 target="_blank"
                 rel="noreferrer"
                 className="bg-turquoise text-white px-4 py-2 rounded-lg font-poppins text-sm"
@@ -784,10 +787,10 @@ export function Footer({ content, lang = 'de' }) {
 
         <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="flex gap-6 font-poppins text-sm text-gray-400 mb-4 md:mb-0">
-            <a href={content?.legal?.impressumPath} className="hover:text-turquoise">
+            <a href={linkFor('impressum',lang)} className="hover:text-turquoise">
               {localize(lang, 'Impressum', 'Imprint', "Aviso legal")}
             </a>
-            <a href={content?.legal?.privacyPath} className="hover:text-turquoise">
+            <a href={linkFor('datenschutz',lang)} className="hover:text-turquoise">
               {localize(lang, 'Datenschutz', 'Privacy policy', "Política de privacidad")}
             </a>
           </div>

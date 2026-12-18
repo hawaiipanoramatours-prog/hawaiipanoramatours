@@ -1,8 +1,123 @@
 {
   "redirects": [
-    { "source": "/book", "destination": "https://booking.hawaiipanoramatours.com/", "permanent": false }
+    {
+      "source": "/book",
+      "destination": "https://booking.hawaiipanoramatours.com/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-home.html"
+    },
+    {
+      "source": "/services",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-services.html"
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-about.html"
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-contact.html"
+    },
+    {
+      "source": "/reisetipps",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-guides.html"
+    },
+    {
+      "source": "/oahu-tour-mit-wenig-fusswegen",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-pace.html"
+    },
+    {
+      "source": "/es",
+      "destination": "/market-pages/es-home.html"
+    },
+    {
+      "source": "/es/services",
+      "destination": "/market-pages/es-services.html"
+    },
+    {
+      "source": "/es/about",
+      "destination": "/market-pages/es-about.html"
+    },
+    {
+      "source": "/es/contact",
+      "destination": "/market-pages/es-contact.html"
+    },
+    {
+      "source": "/es/guias",
+      "destination": "/market-pages/es-guides.html"
+    },
+    {
+      "source": "/es/oahu-con-menos-caminatas",
+      "destination": "/market-pages/es-pace.html"
+    },
+    {
+      "source": "/",
+      "destination": "/market-pages/en-home.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/market-pages/en-services.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/market-pages/en-about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/market-pages/en-contact.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/market-pages/en-guides.html"
+    },
+    {
+      "source": "/oahu-tours-limited-mobility",
+      "destination": "/market-pages/en-pace.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
   ]
 }
