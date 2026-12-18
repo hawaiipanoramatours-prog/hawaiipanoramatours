@@ -36,9 +36,9 @@ export function linkFor(key, lang, host = window.location.hostname) {
   return (language(host, '/') === 'de') === (lang === 'de') ? path : publicUrl(key, lang)
 }
 export const labels = {
-  en: { guides: 'Oʻahu guides', promise: 'Your tour is guaranteed in your choice of English, German or Spanish.', pace: 'Prefer less walking?', ask: 'Plan your day with Nasia', book: 'Check availability' },
-  de: { guides: 'Reisetipps', promise: 'Ihre private Tour findet auf Wunsch garantiert auf Deutsch statt.', pace: 'Lieber kurze Wege?', ask: 'Ihre Tour mit Nasia planen', book: 'Verfügbarkeit prüfen (Englisch)' },
-  es: { guides: 'Guías de Oʻahu', promise: 'Si eliges español, te garantizo que toda la visita será en español.', pace: '¿Prefieres caminar menos?', ask: 'Planifica tu día con Nasia', book: 'Ver disponibilidad (en inglés)' },
+  en: { guides: 'Oʻahu guides', promise: 'Your tour is guaranteed in your choice of English, German or Spanish.', pace: 'Mobility-Friendly Tours', invitation: 'Explore Oʻahu at your own pace', ask: 'Plan your day with Nasia', book: 'Check availability' },
+  de: { guides: 'Reisetipps', promise: 'Ihre private Tour findet auf Wunsch garantiert auf Deutsch statt.', pace: 'Touren bei eingeschränkter Mobilität', invitation: 'Entdecken Sie Oʻahu in Ihrem eigenen Tempo', ask: 'Ihre Tour mit Nasia planen', book: 'Verfügbarkeit prüfen (Englisch)' },
+  es: { guides: 'Guías de Oʻahu', promise: 'Si eliges español, te garantizo que toda la visita será en español.', pace: 'Tours para personas con movilidad reducida', invitation: 'Descubre Oʻahu a tu ritmo', ask: 'Planifica tu día con Nasia', book: 'Ver disponibilidad (en inglés)' },
 }
 
 export const metadata = {
@@ -68,8 +68,8 @@ export const metadata = {
     es: ['Guías para visitar Oʻahu', 'Elige el ritmo, el idioma y las paradas de tu visita privada a Oʻahu.'],
   },
   pace: {
-    en: ['Private Oʻahu Tours With Less Walking', 'Plan shorter walks, scenic stops and time to rest. Check vehicle entry and mobility equipment space before booking.'],
-    de: ['Private Oʻahu-Tour mit kurzen Wegen', 'Planen Sie kurze Wege und Pausen. Klären Sie vor der Buchung den Fahrzeugeinstieg und Platz für Gehhilfen.'],
-    es: ['Tour privado por Oʻahu con menos caminatas', 'Planifica paradas con recorridos cortos y descansos. Consulta el acceso al vehículo y el espacio disponible antes de reservar.'],
+    en: ['Private Oʻahu Tours for Travelers With Limited Mobility', 'Explore Oʻahu at your own pace. Plan shorter walks, scenic stops and rest breaks with Nasia. Ask about vehicle access and space for mobility aids.'],
+    de: ['Private Oʻahu-Tour bei eingeschränkter Mobilität', 'Planen Sie kurze Wege und Pausen. Klären Sie vor der Buchung den Fahrzeugeinstieg und Platz für Gehhilfen.'],
+    es: ['Tour privado por Oʻahu para personas con movilidad reducida', 'Planifica paradas con recorridos cortos y descansos. Consulta el acceso al vehículo y el espacio disponible antes de reservar.'],
   },
 }

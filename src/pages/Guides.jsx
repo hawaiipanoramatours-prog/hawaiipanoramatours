@@ -1,12 +1,12 @@
 import { useOutletContext } from 'react-router-dom'
-import { labels, linkFor, rateLabel } from '../lib/markets'
+import { labels, linkFor, rateLabel, metadata } from '../lib/markets'
 
 const copy = {
   en: {
     heading: 'Plan your day on Oʻahu',
     intro: 'Start with the people coming along. What would make a day together feel just right?',
-    pace: 'See Oʻahu with less walking',
-    lead: 'If a long walk is the part you’d rather skip, tell me what you want to see. We can plan around shorter walks, scenic drives and time to rest.',
+
+    lead: 'Traveling with limited mobility or simply prefer less walking? Tell me what you’d love to see. We’ll plan shorter walks, scenic drives and time to rest along the way.',
     questions: [
       ['How far is comfortable?', 'Think about the walk from the car to the view and back. Let me know if slopes, uneven paths or stairs affect your choice of stops.'],
       ['Where would you like a break?', 'Tell me how often you prefer to pause and whether seating, shade or a nearby restroom matters. We can prioritize fewer stops and more time at each one.'],
@@ -22,8 +22,8 @@ const copy = {
   de: {
     heading: 'Ihr Tag auf Oʻahu',
     intro: 'Wer kommt mit? Planen Sie eine Inseltour, bei der alle gern dabei sind.',
-    pace: 'Oʻahu mit kurzen Fußwegen entdecken',
-    lead: 'Sie möchten viel von der Insel sehen und wenig laufen? Wir planen gemeinsam eine Route mit kurzen Wegen, schönen Ausblicken und Zeit für Pausen.',
+
+    lead: 'Sie reisen mit eingeschränkter Mobilität oder möchten weniger laufen? Wir planen gemeinsam eine Route mit kurzen Wegen, schönen Ausblicken und Zeit für Pausen.',
     questions: [
       ['Wie weit möchten Sie gehen?', 'Denken Sie auch an den Rückweg zum Auto. Sagen Sie mir, ob wir Steigungen, unebene Wege oder Treppen vermeiden sollten.'],
       ['Wann tut eine Pause gut?', 'Wie wichtig sind Sitzgelegenheiten, Schatten oder Toiletten in der Nähe? Wir können weniger Stopps einplanen und dafür länger an Ihren Lieblingsorten bleiben.'],
@@ -39,8 +39,8 @@ const copy = {
   es: {
     heading: 'Planifica tu día en Oʻahu',
     intro: 'Piensa en las personas que viajan contigo. ¿Cómo sería un día que todos puedan disfrutar?',
-    pace: 'Descubre Oʻahu caminando menos',
-    lead: 'Cuéntame qué lugares te gustaría conocer. Podemos combinar recorridos en vehículo, caminatas cortas y tiempo para descansar.',
+
+    lead: '¿Viajas con movilidad reducida o prefieres caminar menos? Cuéntame qué lugares te gustaría conocer. Podemos combinar recorridos en vehículo, caminatas cortas y tiempo para descansar.',
     questions: [
       ['¿Qué distancia te resulta cómoda?', 'Piensa en el camino de ida y vuelta entre el vehículo y el mirador. Dime si prefieres evitar pendientes, escalones o caminos irregulares.'],
       ['¿Cuándo prefieres descansar?', 'Cuéntame si necesitas asientos, sombra o baños cerca. Podemos hacer menos paradas y dedicar más tiempo a tus lugares favoritos.'],
@@ -74,7 +74,7 @@ export default function Guides({ pace = false }) {
   const l = labels[lang]
   const url = page => linkFor(page, lang)
   const cards = [
-    ['pace', t.pace, t.lead, '/Beachpic.jpg'],
+    ['pace', l.invitation, t.lead, '/Beachpic.jpg'],
     ['services', t.group, t.groupText, '/Gallery1.JPG'],
     ['contact', t.ask, t.askText, '/Gallery2.jpg'],
   ]
@@ -86,7 +86,8 @@ export default function Guides({ pace = false }) {
           <img src={'/' + content.hero.bg.replace(/^\//,'')} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-950/80 to-teal-950/50" />
           <p className="text-sm font-semibold uppercase tracking-widest text-teal-100">{l.guides}</p>
-          <h1 className="my-5 max-w-2xl font-playfair text-4xl font-bold leading-tight sm:text-6xl">{pace ? t.pace : t.heading}</h1>
+          <h1 className="my-5 max-w-2xl font-playfair text-4xl font-bold leading-tight sm:text-6xl">{pace ? metadata.pace[lang][0] : t.heading}</h1>
+          {pace && <p className="mb-3 text-xl font-semibold text-teal-100">{l.invitation}</p>}
           <p className="max-w-xl text-lg">{pace ? t.lead : t.intro}</p>
         </div>
         {pace && <div className="mx-auto my-12 max-w-3xl">

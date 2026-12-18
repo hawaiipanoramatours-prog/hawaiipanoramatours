@@ -141,6 +141,7 @@ export function Hero({ content, lang = 'de' }) {
               </p>
             </aside>
             <p className="mb-6 text-sm">
+              <span className="block font-playfair text-xl font-semibold">{labels[lang].invitation}</span>
               {lang !== 'en' && <><a className="inline-block py-3 underline underline-offset-4" href={linkFor('contact',lang)}>{lang === 'de' ? 'Auf Deutsch anfragen' : 'Consultar en español'}</a><span aria-hidden="true"> · </span></>}
               <a className="inline-block py-3 underline underline-offset-4" href={linkFor('pace',lang)}>{labels[lang].pace}</a>
               <span aria-hidden="true"> · </span>
