@@ -27,7 +27,7 @@ export default {
       ],
       [
         "What comes with the tour?",
-        "You have your own guide, private transportation and a custom itinerary. Choose English, German or Spanish. Hotel pickup is available. Confirm the address, total hours and any separate tickets or meal costs before booking."
+        "You have your own guide, private transportation and a custom itinerary. Choose English, German or Spanish. Hotel pickup is available."
       ],
       [
         "How to request your language",
@@ -55,7 +55,7 @@ export default {
       ],
       [
         "Was ist im Preis enthalten?",
-        "Enthalten sind Reiseleitung, privater Transport und eine individuell geplante Route. Als Toursprache können Sie Deutsch, Englisch oder Spanisch wählen. Hotelabholung ist möglich. Stimmen Sie Adresse, Dauer, Eintrittskarten und Verpflegung vorab ab."
+        "Enthalten sind Reiseleitung, privater Transport und eine individuell geplante Route. Als Toursprache können Sie Deutsch, Englisch oder Spanisch wählen. Hotelabholung ist möglich."
       ],
       [
         "So wählen Sie die Toursprache",
@@ -83,7 +83,7 @@ export default {
       ],
       [
         "¿Qué incluye el tour en español?",
-        "Incluye guía privado, transporte privado y un itinerario personalizado. Puedes elegir español, inglés o alemán. Hay recogida en hoteles. Confirma la dirección, la duración y qué entradas o comidas tendrías que pagar aparte."
+        "Incluye guía privado, transporte privado y un itinerario personalizado. Puedes elegir español, inglés o alemán. Hay recogida en hoteles."
       ],
       [
         "Cómo pedir toda la visita en español",
