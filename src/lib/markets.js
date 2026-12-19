@@ -1,3 +1,4 @@
+import { tips } from '../content/tips/index.js'
 export const rates = [
   { size: '1–4', usd: 550 },
   { size: '5–6', usd: 750 },
@@ -72,4 +73,14 @@ export const metadata = {
     de: ['Private Oʻahu-Tour bei eingeschränkter Mobilität', 'Planen Sie kurze Wege und Pausen. Klären Sie vor der Buchung den Fahrzeugeinstieg und Platz für Gehhilfen.'],
     es: ['Tour privado por Oʻahu para personas con movilidad reducida', 'Planifica paradas con recorridos cortos y descansos. Consulta el acceso al vehículo y el espacio disponible antes de reservar.'],
   },
+}
+
+for (const [key, article] of Object.entries(tips)) {
+  paths[key] = {}
+  metadata[key] = {}
+  for (const lang of markets) {
+    const {slug,title,description} = article[lang]
+    paths[key][lang] = paths.guides[lang] + '/' + slug
+    metadata[key][lang] = [title,description]
+  }
 }

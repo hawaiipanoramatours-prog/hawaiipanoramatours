@@ -1,3 +1,4 @@
+import { tips } from '../content/tips/index'
 import { useOutletContext } from 'react-router-dom'
 import { labels, linkFor, rateLabel, metadata } from '../lib/markets'
 
@@ -57,7 +58,7 @@ const copy = {
 
 function GuideCard({ href, title, summary, image, action }) {
   return (
-    <a href={href} className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-teal-950/10 hover:shadow-lg focus-visible:outline-4 focus-visible:outline-teal-800">
+    <a href={href} className="group flex min-w-0 flex-col overflow-hidden [overflow-wrap:anywhere] rounded-2xl bg-white shadow-sm ring-1 ring-teal-950/10 hover:shadow-lg focus-visible:outline-4 focus-visible:outline-teal-800">
       <img src={image} loading="lazy" alt="" className="h-48 w-full object-cover" />
       <div className="flex flex-1 flex-col p-6">
         <h2 className="font-playfair text-2xl font-bold leading-tight">{title}</h2>
@@ -73,6 +74,8 @@ export default function Guides({ pace = false }) {
   const t = copy[lang]
   const l = labels[lang]
   const url = page => linkFor(page, lang)
+  const read = { en: 'Read article', de: 'Artikel lesen', es: 'Leer artículo' }[lang]
+  const planning = { en: 'Plan your private tour', de: 'Ihre private Tour planen', es: 'Planifica tu tour privado' }[lang]
   const cards = [
     ['pace', l.invitation, t.lead, '/Beachpic.jpg'],
     ['services', t.group, t.groupText, '/Gallery1.JPG'],
@@ -101,6 +104,12 @@ export default function Guides({ pace = false }) {
           <a className="mt-5 inline-block rounded-full bg-teal-900 px-6 py-3 font-semibold text-white hover:bg-teal-800" href={url('contact')}>{l.ask} →</a>
         </div>}
         {pace && <h2 className="font-playfair text-3xl font-bold">{t.related}</h2>}
+        <div className="my-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {Object.entries(tips).filter(([key]) => !pace || ['views','pearl','family'].includes(key)).map(([key,article]) =>
+            <GuideCard key={key} href={url(key)} title={article[lang].title} summary={article[lang].description} image={'/' + article.image} action={read} />
+          )}
+        </div>
+        <h2 className="mt-14 font-playfair text-3xl font-bold">{planning}</h2>
         <div className={'my-8 grid gap-6 ' + (pace ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {cards.slice(pace ? 1 : 0).map(([key,title,summary,image]) =>
             <GuideCard key={key} href={url(key)} title={title} summary={summary} image={image} action={t.explore} />

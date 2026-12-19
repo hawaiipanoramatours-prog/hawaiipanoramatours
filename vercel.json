@@ -136,6 +136,114 @@
       "destination": "/market-pages/en-pace.html"
     },
     {
+      "source": "/oahu-travel-tips/oahu-views-without-hiking",
+      "destination": "/market-pages/en-views.html"
+    },
+    {
+      "source": "/oahu-reisetipps/aussichtspunkte-ohne-wanderung",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-views.html"
+    },
+    {
+      "source": "/es/consejos-de-viaje-oahu/miradores-sin-senderismo",
+      "destination": "/market-pages/es-views.html"
+    },
+    {
+      "source": "/oahu-travel-tips/honolulu-cruise-port-day",
+      "destination": "/market-pages/en-cruise.html"
+    },
+    {
+      "source": "/oahu-reisetipps/honolulu-landausflug-auf-deutsch",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-cruise.html"
+    },
+    {
+      "source": "/es/consejos-de-viaje-oahu/excursion-crucero-honolulu",
+      "destination": "/market-pages/es-cruise.html"
+    },
+    {
+      "source": "/oahu-travel-tips/private-tour-cost",
+      "destination": "/market-pages/en-price.html"
+    },
+    {
+      "source": "/oahu-reisetipps/private-inselrundfahrt-preise",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-price.html"
+    },
+    {
+      "source": "/es/consejos-de-viaje-oahu/precio-tour-privado-en-espanol",
+      "destination": "/market-pages/es-price.html"
+    },
+    {
+      "source": "/oahu-travel-tips/pearl-harbor-limited-mobility",
+      "destination": "/market-pages/en-pearl.html"
+    },
+    {
+      "source": "/oahu-reisetipps/pearl-harbor-eingeschraenkte-mobilitaet",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-pearl.html"
+    },
+    {
+      "source": "/es/consejos-de-viaje-oahu/pearl-harbor-movilidad-reducida",
+      "destination": "/market-pages/es-pearl.html"
+    },
+    {
+      "source": "/oahu-travel-tips/oahu-with-older-parents",
+      "destination": "/market-pages/en-family.html"
+    },
+    {
+      "source": "/oahu-reisetipps/oahu-mit-eltern",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-family.html"
+    },
+    {
+      "source": "/es/consejos-de-viaje-oahu/oahu-con-padres-mayores",
+      "destination": "/market-pages/es-family.html"
+    },
+    {
+      "source": "/oahu-travel-tips/oahu-travel-mistakes",
+      "destination": "/market-pages/en-mistakes.html"
+    },
+    {
+      "source": "/oahu-reisetipps/hawaii-reisetipps-oahu",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-mistakes.html"
+    },
+    {
+      "source": "/es/consejos-de-viaje-oahu/errores-primer-viaje-oahu",
+      "destination": "/market-pages/es-mistakes.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }

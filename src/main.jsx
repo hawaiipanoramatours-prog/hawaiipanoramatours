@@ -24,12 +24,21 @@ try {
 
 import { pathFor, isPreview } from './lib/markets'
 import Guides from './pages/Guides'
+import { tips } from './content/tips/index'
+import Article from './pages/Article.js'
+import { useOutletContext } from 'react-router-dom'
+import { linkFor } from './lib/markets'
+function ArticlePage({articleKey}) {
+  const { lang } = useOutletContext()
+  return <Article articleKey={articleKey} lang={lang} url={key => linkFor(key,lang)} />
+}
 
 const pages = {
   home: <Home />, services: <Services />, contact: <Contact />, about: <About />,
   book: <Booking />, impressum: <Impressum />, datenschutz: <Datenschutz />,
   guides: <Guides />, pace: <Guides pace />,
 }
+for (const key of Object.keys(tips)) pages[key] = <ArticlePage articleKey={key} />
 const routes = Object.entries(pages).flatMap(([page, element]) => {
   const paths = new Set(['en', 'es', 'de'].map(lang => pathFor(page, lang)))
   if (isPreview(window.location.hostname)) paths.add('/de' + pathFor(page, 'de'))

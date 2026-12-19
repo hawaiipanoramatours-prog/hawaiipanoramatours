@@ -1,3 +1,7 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Article from '../src/pages/Article.js'
+import { tips } from '../src/content/tips/index.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { markets, metadata, publicUrl } from '../src/lib/markets.js'
 
@@ -14,9 +18,13 @@ for (const [key, translations] of Object.entries(metadata)) {
       ...[...markets,'x-default'].map(code =>
         '<link data-hpt-seo rel="alternate" hreflang="' + code + '" href="' + publicUrl(key,code === 'x-default' ? 'en' : code) + '">')
     ]
-    const html = shell.replace(/<html lang="[^"]+">/, '<html lang="' + lang + '">')
+    const article = tips[key] ? renderToStaticMarkup(createElement(Article, {
+      articleKey:key, lang, url:page => publicUrl(page,lang)
+    })) : ''
+    const html = shell.replace('<div id="root"></div>', () => '<div id="root">' + article + '</div>').replace(/<html lang="[^"]+">/, '<html lang="' + lang + '">')
       .replace(/<title>.*?<\/title>/, tags.join('\n    '))
     if (!html.includes('rel="canonical"')) throw new Error('Missing head for ' + key)
+    if (tips[key] && !html.includes('<article')) throw new Error('Missing article: ' + key)
     writeFileSync('dist/market-pages/' + lang + '-' + key + '.html',html)
   }
 }
