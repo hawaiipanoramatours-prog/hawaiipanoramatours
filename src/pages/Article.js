@@ -4,12 +4,17 @@ import { tips } from '../content/tips/index.js'
 import { rates, labels } from '../lib/markets.js'
 
 const sources = {
+  dole: ['Dole Plantation • Pineapple Express','https://www.doleplantation.com/pineapple-express-train-tour/'],
+  palace: ["ʻIolani Palace • Audio tours","https://www.iolanipalace.org/visit/tours-admission/self-led-audio-tours/"],
+  north: ["North Shore • Go Hawaiʻi","https://www.gohawaii.com/islands/oahu/regions/north-shore"],
+  valley: ["Waimea Valley • FAQ","https://www.waimeavalley.net/faq"],
   pali: ['Nuʻuanu Pali • Hawaiʻi State Parks','https://dlnr.hawaii.gov/dsp/parks/oahu/nuuanu-pali-state-wayside/'],
   tantalus: ['Puʻu ʻUalakaʻa • Hawaiʻi State Parks','https://dlnr.hawaii.gov/dsp/parks/oahu/puu-ualakaa-state-wayside/'],
   halona: ['Hālona • Hawaiʻi Magazine','https://www.hawaiimagazine.com/your-guide-to-hawaii-kai-on-oahu/'],
   harbor: ['Honolulu Harbor • Hawaiʻi Department of Transportation','https://hidot.hawaii.gov/harbors/visitor/'],
   access: ['Pearl Harbor • National Park Service','https://www.nps.gov/perl/planyourvisit/accessibility.htm'],
   program: ['USS Arizona Memorial • National Park Service','https://www.nps.gov/perl/uss-arizona-memorial-programs.htm'],
+  arizonaVisit: ['USS Arizona Memorial • National Park Service','https://www.nps.gov/thingstodo/visit-the-uss-arizona-memorial.htm'],
   diamond: ['Diamond Head • Hawaiʻi State Parks','https://dlnr.hawaii.gov/dsp/parks/oahu/diamond-head-state-monument/'],
   makapuu: ['Makapuʻu • Hawaiʻi State Parks','https://dlnr.hawaii.gov/dsp/parks/oahu/kaiwi-state-scenic-shoreline/'],
   ocean: ['Hawaiʻi Ocean Safety','https://oceansafety.hawaii.gov/safety-in-the-ocean/'],
@@ -23,8 +28,8 @@ const words = {
 }
 function amounts(text,lang) {
   const [small,large] = rates.map(r=>r.usd)
-  const values = {small,large,two:small/2,four:small/4,five:large/5,six:large/6}
-  return text.replace(/\{(small|large|two|four|five|six)\}/g, (_,key) => {
+  const values = {small,large,two:small/2,three:small/3,four:small/4,five:large/5,six:large/6}
+  return text.replace(/\{(small|large|two|three|four|five|six)\}/g, (_,key) => {
     const n = values[key]
     const amount = n.toFixed(Number.isInteger(n) ? 0 : 2)
     return lang === 'en' ? '$' + amount : amount.replace('.',',') + ' USD'
@@ -33,6 +38,7 @@ function amounts(text,lang) {
 
 export default function Article({articleKey,lang,url}) {
   const photo = guestPhoto(articleKey,lang)
+  const inlinePhoto = guestPhoto(({price:'pricingCouple',languages:'shaveIce'})[articleKey],lang)
   const item = tips[articleKey]
   const post = item[lang]
   const [more,details,price,port,ask] = words[lang]
@@ -47,7 +53,7 @@ export default function Article({articleKey,lang,url}) {
         h('div',{className:'my-auto p-7 sm:p-10 md:col-span-3'},
           h('p',{className:'mb-4 text-xs font-semibold uppercase tracking-widest text-teal-100'},'Hawaii Panorama Tours  /  Oʻahu'),
           h('h1',{className:'mb-6 font-playfair text-3xl font-bold leading-tight sm:text-5xl'},post.title),
-          h('p',{className:'text-base leading-relaxed sm:text-lg'},post.answer)),
+          h('p',{className:'text-base leading-relaxed sm:text-lg'},amounts(post.answer,lang))),
         photo ? h('figure',{className:'relative my-auto md:col-span-2'},
           h('img',{className:'block w-full',src:photo.src,alt:photo.alt}),
           articleKey === 'pearl' && h('figcaption',{className:'bg-teal-950 px-4 py-3 text-sm text-white'}, {en:'USS Arizona Memorial, Pearl Harbor',de:'USS Arizona Memorial in Pearl Harbor',es:'Memorial del USS Arizona en Pearl Harbor'}[lang]))
@@ -55,7 +61,9 @@ export default function Article({articleKey,lang,url}) {
       h('div',{className:'mx-auto max-w-3xl'},
         post.sections.map(([title,body],i)=>h('section',{key:i,className:'my-9'},
           h('h2',{className:heading},title),
-          body.split('\n\n').map((paragraph,j)=>h('p',{key:j,className:'mt-3 text-base leading-8 text-gray-800'},amounts(paragraph,lang))))),
+          body.split('\n\n').map((paragraph,j)=>h('p',{key:j,className:'mt-3 text-base leading-8 text-gray-800'},amounts(paragraph,lang))),
+          inlinePhoto && i === Math.floor(post.sections.length/2)-1 && h('figure',{className:'mt-9 mx-auto max-w-xl overflow-hidden rounded-3xl'},
+            h('img',{src:inlinePhoto.src,alt:inlinePhoto.alt,loading:'lazy',decoding:'async',className:'block w-full h-auto'})))),
         h('aside',{className:'my-10 rounded-2xl bg-sand p-6 sm:p-8'},
           h('p',{className:heading},labels[lang].invitation),
           h('p',{className:'my-4'},labels[lang].promise),

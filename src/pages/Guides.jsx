@@ -17,7 +17,7 @@ const copy = {
     group: 'What will our group pay?',
     groupText: 'Compare the two private group rates and see what your tour includes.',
     ask: 'Can we take the tour in Spanish or German?',
-    askText: 'Yes. Choose English, German or Spanish for your tour, independently of the language you’re reading now.',
+    askText: 'Yes. I guide in Spanish, German and English. Here’s how to choose your tour language.',
     note: 'Send your dates and preferences. Please wait for confirmation of vehicle fit and stop access before booking.',
     related: 'More Oʻahu travel tips', explore: 'Explore', back: 'All travel tips',
   },
@@ -79,8 +79,8 @@ export default function Guides({ pace = false }) {
   const planning = { en: 'Plan your private tour', de: 'Ihre private Tour planen', es: 'Planifica tu tour privado' }[lang]
   const cards = [
     ['pace', l.invitation, t.lead, '/guests/overlook.webp'],
-    ['services', t.group, t.groupText, '/Gallery1.JPG'],
-    ['contact', t.ask, t.askText, '/Gallery2.jpg'],
+    ['price', t.group, t.groupText, '/Gallery1.JPG'],
+    ['languages', t.ask, t.askText, '/Gallery2.jpg'],
   ]
   return (
     <main className="bg-[#fffcf6] px-5 pb-20 pt-28 font-poppins leading-relaxed text-teal-950">
@@ -120,14 +120,14 @@ export default function Guides({ pace = false }) {
         </div>}
         {pace && <h2 className="font-playfair text-3xl font-bold">{t.related}</h2>}
         <div className="my-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {Object.entries(tips).filter(([key]) => !pace || ['views','pearl','family'].includes(key)).map(([key,article]) =>
+          {Object.entries(tips).filter(([key]) => !pace ? !['price','languages'].includes(key) : ['views','pearl','family'].includes(key)).map(([key,article]) =>
             <GuideCard key={key} href={url(key)} title={article[lang].title} summary={article[lang].description} photo={guestPhoto(key,lang)} image={'/' + article.image} action={read} />
           )}
         </div>
         <h2 className="mt-14 font-playfair text-3xl font-bold">{planning}</h2>
         <div className={'my-8 grid gap-6 ' + (pace ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {cards.slice(pace ? 1 : 0).map(([key,title,summary,image]) =>
-            <GuideCard key={key} href={url(key)} title={title} summary={summary} image={image} photo={key === 'pace' ? {position:'50% 72%'} : null} action={t.explore} />
+            <GuideCard key={key} href={url(key)} title={title} summary={summary} image={image} photo={key === 'pace' ? {position:'50% 72%'} : guestPhoto(key,lang)} action={key === 'pace' ? t.explore : read} />
           )}
         </div>
         <aside className="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-sand p-7">
