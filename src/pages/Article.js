@@ -1,3 +1,4 @@
+import { guestPhoto } from '../content/tips/photos.js'
 import { createElement as h } from 'react'
 import { tips } from '../content/tips/index.js'
 import { rates, labels } from '../lib/markets.js'
@@ -31,6 +32,7 @@ function amounts(text,lang) {
 }
 
 export default function Article({articleKey,lang,url}) {
+  const photo = guestPhoto(articleKey,lang)
   const item = tips[articleKey]
   const post = item[lang]
   const [more,details,price,port,ask] = words[lang]
@@ -42,11 +44,14 @@ export default function Article({articleKey,lang,url}) {
     h('article',{className:'mx-auto max-w-5xl'},
       h('a',{href:url('guides'),className:link},'← '+labels[lang].guides),
       h('header',{className:'my-6 grid overflow-hidden rounded-3xl bg-teal-950 text-white md:grid-cols-5'},
-        h('div',{className:'p-7 sm:p-10 md:col-span-3'},
+        h('div',{className:'my-auto p-7 sm:p-10 md:col-span-3'},
           h('p',{className:'mb-4 text-xs font-semibold uppercase tracking-widest text-teal-100'},'Hawaii Panorama Tours  /  Oʻahu'),
           h('h1',{className:'mb-6 font-playfair text-3xl font-bold leading-tight sm:text-5xl'},post.title),
           h('p',{className:'text-base leading-relaxed sm:text-lg'},post.answer)),
-        h('img',{className:'h-48 w-full object-cover md:col-span-2 md:h-full',src:'/'+item.image,alt:''})),
+        photo ? h('figure',{className:'relative my-auto md:col-span-2'},
+          h('img',{className:'block w-full',src:photo.src,alt:photo.alt}),
+          articleKey === 'pearl' && h('figcaption',{className:'bg-teal-950 px-4 py-3 text-sm text-white'}, {en:'USS Arizona Memorial, Pearl Harbor',de:'USS Arizona Memorial in Pearl Harbor',es:'Memorial del USS Arizona en Pearl Harbor'}[lang]))
+        : h('img',{className:'h-48 w-full object-cover md:col-span-2 md:h-full',src:'/'+item.image,alt:''})),
       h('div',{className:'mx-auto max-w-3xl'},
         post.sections.map(([title,body],i)=>h('section',{key:i,className:'my-9'},
           h('h2',{className:heading},title),
