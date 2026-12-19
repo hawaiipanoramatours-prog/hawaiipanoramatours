@@ -244,6 +244,24 @@
       "destination": "/market-pages/es-mistakes.html"
     },
     {
+      "source": "/oahu-travel-tips/private-oahu-tour-spanish-german",
+      "destination": "/market-pages/en-languages.html"
+    },
+    {
+      "source": "/oahu-reisetipps/private-inselrundfahrt-oahu-auf-deutsch",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www[.])?hawaiipanoramatours[.]de"
+        }
+      ],
+      "destination": "/market-pages/de-languages.html"
+    },
+    {
+      "source": "/es/consejos-de-viaje-oahu/tour-privado-oahu-en-espanol",
+      "destination": "/market-pages/es-languages.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
