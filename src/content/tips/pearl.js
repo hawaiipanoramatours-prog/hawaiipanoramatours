@@ -20,7 +20,7 @@ export default {
       ],
       [
         "Work backward from your boat time",
-        "The National Park Service advises arriving at least an hour before your program and checking in at ticket validation ten minutes before the ticket time. For an 11 a.m. HST ticket, arrive by 10 a.m. HST and check in by 10:50 a.m. HST. Follow the latest instructions on your reservation."
+        "Check in at the ticket validation desk ten minutes before your ticket time. Allow additional time for parking, security, and walking at your own pace. Follow the latest instructions on your reservation."
       ],
       [
         "If the boat program is full",
@@ -44,7 +44,7 @@ export default {
       ],
       [
         "Die Uhrzeit auf Ihrem Ticket",
-        "Der National Park Service empfiehlt, mindestens eine Stunde vorher im Park zu sein und sich zehn Minuten vor der aufgedruckten Uhrzeit bei der Ticketkontrolle zu melden. Bei einem Termin um 11 Uhr HST heißt das Ankunft bis 10 Uhr HST und Ticketkontrolle bis 10:50 Uhr HST. Beachten Sie die Angaben Ihrer Reservierung."
+        "Melden Sie sich zehn Minuten vor der auf Ihrem Ticket angegebenen Uhrzeit bei der Ticketkontrolle. Planen Sie zusätzliche Zeit für die Parkplatzsuche und die Sicherheitskontrolle ein, damit Sie den Weg in Ihrem eigenen Tempo zurücklegen können. Beachten Sie die aktuellen Hinweise in Ihrer Reservierungsbestätigung."
       ],
       [
         "Falls das Boot ausgebucht ist",
@@ -68,7 +68,7 @@ export default {
       ],
       [
         "Calcula la hora de llegada",
-        "El parque recomienda llegar al menos una hora antes del programa y presentarse en el control de boletos diez minutos antes del horario reservado. Para las 11:00 HST, llega como máximo a las 10:00 HST y preséntate en el control a las 10:50 HST. Sigue las indicaciones de tu reserva."
+        "Preséntate en el control de boletos diez minutos antes de la hora indicada en tu boleto. Reserva tiempo adicional para estacionar, pasar el control de seguridad y caminar a tu ritmo. Sigue las indicaciones más recientes de tu reserva."
       ],
       [
         "Si no quedan plazas",
