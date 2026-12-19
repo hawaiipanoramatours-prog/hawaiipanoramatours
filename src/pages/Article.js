@@ -16,9 +16,9 @@ const sources = {
   booking: ['Hawaii Panorama Tours • USD','https://booking.hawaiipanoramatours.com/']
 }
 const words = {
-  en: ['More travel tips','Check the details','Private tour prices','Plan a Honolulu port day','Ask about your route'],
-  de: ['Weitere Reisetipps','Aktuelle Hinweise','Preise für Privattouren','Landausflug anfragen','Ihre Route anfragen'],
-  es: ['Más consejos de viaje','Consulta los detalles','Precios de tours privados','Consulta tu escala en Honolulu','Consulta tu ruta']
+  en: ['More travel tips','Check the details','Private tour prices','Plan My Shore Excursion','Ask about your route'],
+  de: ['Weitere Reisetipps','Aktuelle Hinweise','Preise für Privattouren','Meinen Landausflug planen','Ihre Route anfragen'],
+  es: ['Más consejos de viaje','Consulta los detalles','Precios de tours privados','Planificar mi excursión en tierra','Consulta tu ruta']
 }
 function amounts(text,lang) {
   const [small,large] = rates.map(r=>r.usd)
@@ -50,7 +50,7 @@ export default function Article({articleKey,lang,url}) {
       h('div',{className:'mx-auto max-w-3xl'},
         post.sections.map(([title,body],i)=>h('section',{key:i,className:'my-9'},
           h('h2',{className:heading},title),
-          h('p',{className:'mt-3 text-base leading-8 text-gray-800'},amounts(body,lang)))),
+          body.split('\n\n').map((paragraph,j)=>h('p',{key:j,className:'mt-3 text-base leading-8 text-gray-800'},amounts(paragraph,lang))))),
         h('aside',{className:'my-10 rounded-2xl bg-sand p-6 sm:p-8'},
           h('p',{className:heading},labels[lang].invitation),
           h('p',{className:'my-4'},labels[lang].promise),

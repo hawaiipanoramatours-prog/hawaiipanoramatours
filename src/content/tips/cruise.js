@@ -26,8 +26,8 @@ export default {
         "Choose one priority, perhaps historic Honolulu or a scenic drive. Treat a second stop as optional. A timed Pearl Harbor program changes the calculation because you need to arrive early. Include time to get from the gangway to the meeting point."
       ],
       [
-        "Send a timing request before booking",
-        "Include the ship, date, pier, earliest meeting time, all-aboard time, preferred language and one must-see. I’ll check whether a route fits. Pickup needs confirmation and I can’t guarantee the ship will wait."
+        "Let’s plan your perfect day on Oʻahu",
+        "Share your ship’s name, arrival date, pier, earliest meeting time, all-aboard time, preferred language and what you’d love to experience.\n\nI’ll help you create a personalized itinerary that fits your cruise schedule, allowing plenty of time for a relaxed return to your ship."
       ]
     ]
   },
@@ -50,8 +50,8 @@ export default {
         "Wählen Sie einen Schwerpunkt, etwa das historische Honolulu oder eine Panoramafahrt. Ein zweites Ziel bleibt optional. Für einen Termin in Pearl Harbor müssen Sie frühzeitig vor Ort sein. Planen Sie den Weg von der Gangway zum Treffpunkt ein."
       ],
       [
-        "Ihre Anfrage auf Deutsch",
-        "Schicken Sie mir Schiff, Datum, Pier, früheste Treffzeit, „Alle an Bord“ und Ihren wichtigsten Wunsch. Wählen Sie Deutsch als Toursprache. Ich prüfe die Route. Die Abholung muss bestätigt werden. Eine Garantie, dass das Schiff wartet, gibt es nicht."
+        "Planen wir gemeinsam Ihren perfekten Tag auf Oʻahu",
+        "Verraten Sie mir, mit welchem Schiff Sie anreisen, wann und an welchem Pier Sie anlegen, ab wann wir uns treffen können und wann Sie spätestens wieder an Bord sein müssen. In welcher Sprache wünschen Sie sich die Tour und was möchten Sie besonders gern erleben?\n\nIch plane mit Ihnen einen individuellen Landausflug, der zum Fahrplan Ihres Schiffs passt. Dabei lassen wir uns genug Zeit für eine entspannte Rückkehr an Bord."
       ]
     ]
   },
@@ -74,8 +74,8 @@ export default {
         "Elige una prioridad, como el centro histórico o una ruta panorámica. Deja la segunda parada como opcional. Si tienes una reserva en Pearl Harbor, cuenta con la llegada anticipada. Incluye el tiempo para ir desde la pasarela al punto de encuentro."
       ],
       [
-        "Consulta el horario antes de reservar",
-        "Envíame el barco, la fecha, el muelle, la hora de encuentro, la hora límite de embarque y tu lugar imprescindible. Elige español como idioma. Revisaré si la ruta encaja. Hay que confirmar la recogida y no se puede garantizar que el barco espere."
+        "Planifiquemos juntos tu día ideal en Oʻahu",
+        "Cuéntame cómo se llama tu barco, qué día llegas y en qué muelle atraca. ¿A partir de qué hora podemos encontrarnos y a qué hora debes estar de vuelta a bordo? Dime también en qué idioma prefieres hacer la excursión y qué te encantaría conocer.\n\nTe ayudaré a preparar un itinerario a tu medida que se ajuste al horario de tu crucero y te deje tiempo de sobra para volver al barco con tranquilidad."
       ]
     ]
   }
