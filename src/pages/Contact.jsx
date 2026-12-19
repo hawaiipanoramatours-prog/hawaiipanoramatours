@@ -22,6 +22,7 @@ export function Contact() {
   const L = lang || 'de'
   const thanksUrl = getThanksUrl()
 
+  const [tourLanguage, setTourLanguage] = React.useState('')
   const [formData, setFormData] = React.useState({
     name: '',
     email: '',
@@ -41,6 +42,9 @@ export function Contact() {
     if (status === 'submitting') return
     setStatus('submitting')
 
+    const message = tourLanguage
+      ? 'Tour language: ' + tourLanguage + '\n' + formData.message
+      : formData.message
     let sent = false
     try {
       const res = await fetch(LEAD_ENDPOINT, {
@@ -48,6 +52,7 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
+          message,
           lang: L === 'es' ? 'en' : L,
           page: window.location.href,
           attribution: currentAttribution(),
@@ -70,7 +75,7 @@ export function Contact() {
             name: formData.name,
             email: formData.email,
             subject: formData.subject,
-            message: formData.message,
+            message,
           }),
         })
         sent = res.ok
@@ -168,12 +173,12 @@ export function Contact() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="inquiry-name" className="block font-poppins text-sm font-medium text-gray-700 mb-2">
                     {localize(L, 'Name *', 'Name *', "Nombre *")}
                   </label>
                   <input
                     type="text"
-                    name="name"
+                    id="inquiry-name" name="name"
                     required
                     value={formData.name}
                     onChange={handleChange('name')}
@@ -182,12 +187,12 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="inquiry-email" className="block font-poppins text-sm font-medium text-gray-700 mb-2">
                     {localize(L, 'E-Mail *', 'Email *', "Correo electrónico *")}
                   </label>
                   <input
                     type="email"
-                    name="email"
+                    id="inquiry-email" name="email"
                     required
                     value={formData.email}
                     onChange={handleChange('email')}
@@ -196,13 +201,24 @@ export function Contact() {
                 </div>
               </div>
 
+              <label className="block font-poppins text-sm font-medium text-gray-700">
+                {localize(L, 'Gewünschte Toursprache', 'Preferred tour language', 'Idioma del tour')}
+                <select className="mt-2 block w-full rounded-lg border border-gray-400 bg-white px-4 py-3"
+                  value={tourLanguage} onChange={e => setTourLanguage(e.target.value)}>
+                  <option value="">{localize(L,'Noch offen','No preference','Sin preferencia')}</option>
+                  <option value="English">English</option>
+                  <option value="Deutsch">Deutsch</option>
+                  <option value="Español">Español</option>
+                </select>
+              </label>
+
               <div>
-                <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="inquiry-subject" className="block font-poppins text-sm font-medium text-gray-700 mb-2">
                   {localize(L, 'Betreff', 'Subject', "Asunto")}
                 </label>
                 <input
                   type="text"
-                  name="subject"
+                  id="inquiry-subject" name="subject"
                   value={formData.subject}
                   onChange={handleChange('subject')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-turquoise outline-none"
@@ -210,11 +226,11 @@ export function Contact() {
               </div>
 
               <div>
-                <label className="block font-poppins text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="inquiry-message" className="block font-poppins text-sm font-medium text-gray-700 mb-2">
                   {localize(L, 'Nachricht *', 'Message *', "Mensaje *")}
                 </label>
                 <textarea
-                  name="message"
+                  id="inquiry-message" name="message"
                   rows="5"
                   required
                   value={formData.message}

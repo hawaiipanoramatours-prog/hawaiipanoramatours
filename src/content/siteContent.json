@@ -39,7 +39,15 @@
           "en": "Services",
           "es": "Servicios"
         },
-        "path": "https://booking.hawaiipanoramatours.com"
+        "path": "/services"
+      },
+      {
+        "name": {
+          "en": "Oʻahu Travel Tips",
+          "de": "Oʻahu-Reisetipps",
+          "es": "Consejos de viaje para Oʻahu"
+        },
+        "path": "/guides"
       },
       {
         "name": {
@@ -60,7 +68,7 @@
     ]
   },
   "hero": {
-    "bg": "pexels-troy-squillaci-1303476-2521619-min.jpg",
+    "bg": "/pexels-troy-squillaci-1303476-2521619-min.jpg",
     "title": {
       "de": "Erleben Sie O'ahu–",
       "en": "Explore O'ahu–",
@@ -156,71 +164,55 @@
         "es": "Experiencia con guía privado"
       },
       "desc": {
-        "de": "Individuell kuratierte Erlebnisse auf Oʻahu",
-        "en": "Individually curated experiences on Oʻahu",
-        "es": "Experiencias a medida en Oʻahu"
-      },
-      "price": {
-        "de": "$449 bis zu 2 Gäste",
-        "en": "$449 up to 2 guests",
-        "es": "$449 para hasta 2 personas"
+        "en": "Per private group",
+        "de": "Pro privater Gruppe",
+        "es": "Por grupo privado"
       },
       "features": {
-        "de": [
-          "Private, maßgeschneiderte Touren",
-          "Persönliche Begleitung & Übersetzung",
-          "Exklusive Aktivitätenbuchung",
-          "Direkte Betreuung während Ihres Aufenthalts"
-        ],
         "en": [
-          "Fully personalized route",
-          "Privately guided by a local expert",
-          "Water included",
-          "Traditional lei greeting included"
+          "Your own local guide",
+          "Private transportation",
+          "A route tailored to your group"
+        ],
+        "de": [
+          "Persönliche Reiseleitung",
+          "Privater Transport",
+          "Individuell geplante Route"
         ],
         "es": [
-          "Ruta personalizada",
           "Guía local privado",
-          "Agua incluida",
-          "Bienvenida con un lei tradicional"
+          "Transporte privado",
+          "Ruta a tu medida"
         ]
       }
     },
     {
       "icon": "FiStar",
       "title": {
-        "de": "Privates Tourerlebnis",
+        "de": "Private Reiseführung",
         "en": "Private Guided Experience",
         "es": "Experiencia con guía privado"
       },
       "desc": {
-        "de": "Exklusive Premium-Erlebnisse mit besonderem Zugang",
-        "en": "Individually curated experiences up to 4 guests",
-        "es": "Experiencias a medida para hasta 4 personas"
-      },
-      "price": {
-        "de": "$749 bis zu 4 Gäste",
-        "en": "$749 up to 4 guests",
-        "es": "$749 para hasta 4 personas"
+        "en": "Per private group",
+        "de": "Pro privater Gruppe",
+        "es": "Por grupo privado"
       },
       "features": {
-        "de": [
-          "Private tour",
-          "Wasser und leichte snacks",
-          "Komfortable Transportation",
-          "Lei greeting"
-        ],
         "en": [
-          "Fully personlized route",
-          "Water inlcuded",
-          "Privately guided by a local expert",
-          "Traditional lei greeting included"
+          "Your own local guide",
+          "Private transportation",
+          "A route tailored to your group"
+        ],
+        "de": [
+          "Persönliche Reiseleitung",
+          "Privater Transport",
+          "Individuell geplante Route"
         ],
         "es": [
-          "Ruta personalizada",
-          "Agua incluida",
           "Guía local privado",
-          "Bienvenida con un lei tradicional"
+          "Transporte privado",
+          "Ruta a tu medida"
         ]
       }
     },

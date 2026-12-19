@@ -3,23 +3,18 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import * as Fi from 'react-icons/fi'
 
-const germanHomepage = 'https://www.hawaiipanoramatours.de/'
+import { linkFor } from '../lib/markets'
 
 function LanguageSelect({ lang, onChange }) {
   function handleLanguageChange(event) {
     const language = event.target.value
-    if (language === 'de') {
-      window.location.assign(germanHomepage)
-      return
-    }
-
     onChange(language)
   }
 
   return (
     <div className="relative inline-flex self-start items-center font-poppins text-sm text-gray-700">
       <select
-        aria-label={lang === 'es' ? 'Idioma' : 'Language'}
+        aria-label={lang === 'es' ? 'Idioma' : lang === 'de' ? 'Sprache' : 'Language'}
         value={lang}
         onChange={handleLanguageChange}
         className="min-h-[44px] appearance-none rounded-md border border-gray-200 bg-white/80 py-2 pl-3 pr-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
@@ -46,7 +41,10 @@ export default function Header({ content, lang = 'de', onLanguageChange }) {
 
   if (!content) return null
 
+  const navigation = content.header.nav
   const renderNavItem = (n, mobile = false) => {
+    const key = n.path.slice(1) || 'home'
+    n = { ...n, path: linkFor(key, lang) }
     const label = n.name?.[lang] || n.name?.[lang === 'es' ? 'en' : 'de']
     const isExternal = n.path?.startsWith('http')
 
@@ -56,7 +54,7 @@ export default function Header({ content, lang = 'de', onLanguageChange }) {
             ? 'text-turquoise bg-turquoise/10'
             : 'text-gray-700 hover:bg-gray-50'
         }`
-      : `font-poppins text-sm ${
+      : `font-poppins text-sm whitespace-nowrap ${
           !isExternal && location.pathname === n.path
             ? 'text-turquoise'
             : 'text-gray-700 hover:text-turquoise'
@@ -99,7 +97,7 @@ export default function Header({ content, lang = 'de', onLanguageChange }) {
       transition={{ duration: 0.5 }}
     >
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to={linkFor('home', lang)} className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full overflow-hidden shadow-sm">
             <img
               src="/githup%20upload%20Hawaii%20Panorama%20Tours.png"
@@ -113,20 +111,20 @@ export default function Header({ content, lang = 'de', onLanguageChange }) {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {content.header?.nav?.map((n) => renderNavItem(n))}
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-5">
+          {navigation.map((n) => renderNavItem(n))}
         </nav>
 
         <div className="flex items-center gap-4">
           {onLanguageChange && (
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <LanguageSelect lang={lang} onChange={onLanguageChange} />
             </div>
           )}
 
           <button
             onClick={() => setIsMobile((s) => !s)}
-            className="md:hidden text-turquoise p-2"
+            className="lg:hidden text-turquoise p-2"
             aria-label={lang === 'es' ? 'Menú' : 'Menu'}
             aria-expanded={isMobile}
           >
@@ -140,9 +138,9 @@ export default function Header({ content, lang = 'de', onLanguageChange }) {
       </div>
 
       {isMobile && (
-        <div className="md:hidden mx-4 mb-4 bg-white rounded-lg shadow p-4">
+        <div className="lg:hidden mx-4 mb-4 bg-white rounded-lg shadow p-4">
           <nav className="flex flex-col gap-2">
-            {content.header?.nav?.map((n) => renderNavItem(n, true))}
+            {navigation.map((n) => renderNavItem(n, true))}
             {onLanguageChange && <LanguageSelect lang={lang} onChange={onLanguageChange} />}
           </nav>
         </div>
