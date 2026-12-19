@@ -33,7 +33,7 @@ export function About() {
             {/* ✅ Dein eigenes Bild */}
             <img
               src="/About%20me%20pic.jpg"
-              alt="Nazia – Hawaii Panorama Tours"
+              alt="Nasia – Hawaii Panorama Tours"
               className="w-full h-96 object-cover rounded-2xl shadow-lg"
             />
             <div>
@@ -56,6 +56,13 @@ export function About() {
             </div>
           </div>
 
+          <figure className="mx-auto mt-12 max-w-xl">
+            <img src="/guests/haleiwa.webp" width="960" height="720" loading="lazy" className="w-full rounded-2xl"
+              alt={localize(L,'Nasia und ein Gast bei Matsumoto Shave Ice','Nasia and a guest at Matsumoto Shave Ice','Nasia y una visitante en Matsumoto Shave Ice')} />
+            <figcaption className="mt-3 text-center font-poppins text-sm text-teal-800">
+              {localize(L,'Zeit für Shave Ice in Haleʻiwa','A shave ice break in Haleʻiwa','Una pausa para disfrutar de un shave ice en Haleʻiwa')}
+            </figcaption>
+          </figure>
           {/* Mālama ʻĀina value note */}
           <div className="mt-16 pt-10 border-t border-sand/60 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
             <div className="w-12 h-12 rounded-full bg-sand/50 grid place-items-center shrink-0">

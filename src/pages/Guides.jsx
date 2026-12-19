@@ -1,3 +1,4 @@
+import { guestPhoto } from '../content/tips/photos.js'
 import { tips } from '../content/tips/index'
 import { useOutletContext } from 'react-router-dom'
 import { labels, linkFor, rateLabel, metadata } from '../lib/markets'
@@ -56,10 +57,10 @@ const copy = {
   },
 }
 
-function GuideCard({ href, title, summary, image, action }) {
+function GuideCard({ href, title, summary, image, photo, action }) {
   return (
     <a href={href} className="group flex min-w-0 flex-col overflow-hidden [overflow-wrap:anywhere] rounded-2xl bg-white shadow-sm ring-1 ring-teal-950/10 hover:shadow-lg focus-visible:outline-4 focus-visible:outline-teal-800">
-      <img src={image} loading="lazy" alt="" className="h-48 w-full object-cover" />
+      <img src={photo?.src || image} loading="lazy" alt="" style={{objectPosition:photo?.position}} className="aspect-[4/3] w-full object-cover" />
       <div className="flex flex-1 flex-col p-6">
         <h2 className="font-playfair text-2xl font-bold leading-tight">{title}</h2>
         <p className="mb-5 mt-3 text-gray-700">{summary}</p>
@@ -77,7 +78,7 @@ export default function Guides({ pace = false }) {
   const read = { en: 'Read article', de: 'Artikel lesen', es: 'Leer artículo' }[lang]
   const planning = { en: 'Plan your private tour', de: 'Ihre private Tour planen', es: 'Planifica tu tour privado' }[lang]
   const cards = [
-    ['pace', l.invitation, t.lead, '/Beachpic.jpg'],
+    ['pace', l.invitation, t.lead, '/guests/overlook.webp'],
     ['services', t.group, t.groupText, '/Gallery1.JPG'],
     ['contact', t.ask, t.askText, '/Gallery2.jpg'],
   ]
@@ -85,15 +86,26 @@ export default function Guides({ pace = false }) {
     <main className="bg-[#fffcf6] px-5 pb-20 pt-28 font-poppins leading-relaxed text-teal-950">
       <div className="mx-auto max-w-6xl">
         {pace && <a href={url('guides')} className="mb-5 inline-block py-2 underline underline-offset-4">← {t.back}</a>}
-        <div className="relative isolate overflow-hidden rounded-3xl bg-teal-950 px-6 py-12 text-white sm:p-16">
+        {pace ? (
+          <header className="grid items-center overflow-hidden rounded-3xl bg-teal-950 text-white md:grid-cols-5">
+            <div className="p-7 sm:p-10 md:col-span-3">
+              <p className="text-sm font-semibold uppercase tracking-widest text-teal-100">{l.guides}</p>
+              <h1 className="my-5 font-playfair text-4xl font-bold leading-tight sm:text-5xl">{metadata.pace[lang][0]}</h1>
+              <p className="mb-3 text-xl font-semibold text-teal-100">{l.invitation}</p>
+              <p className="text-lg">{t.lead}</p>
+            </div>
+            <img src="/guests/overlook.webp" width="810" height="1080" className="w-full md:col-span-2"
+              alt={{en:'Nasia and a guest overlooking Honolulu and Diamond Head',de:'Nasia und ein Gast mit Blick auf Honolulu und Diamond Head',es:'Nasia y una visitante con vistas a Honolulu y Diamond Head'}[lang]} />
+          </header>
+        ) : <div className="relative isolate overflow-hidden rounded-3xl bg-teal-950 px-6 py-12 text-white sm:p-16">
           <img src={'/' + content.hero.bg.replace(/^\//,'')} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-950/80 to-teal-950/50" />
-          <p className="text-sm font-semibold uppercase tracking-widest text-teal-100">{pace ? l.guides : t.byline}</p>
-          <h1 className="my-5 max-w-2xl font-playfair text-4xl font-bold leading-tight sm:text-6xl">{pace ? metadata.pace[lang][0] : l.guides}</h1>
-          {pace && <p className="mb-3 text-xl font-semibold text-teal-100">{l.invitation}</p>}
-          <p className="max-w-xl text-lg">{pace ? t.lead : t.intro}</p>
-        </div>
-        {pace && <div className="mx-auto my-12 max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-teal-100">{t.byline}</p>
+          <h1 className="my-5 max-w-2xl font-playfair text-4xl font-bold leading-tight sm:text-6xl">{l.guides}</h1>
+          <p className="max-w-xl text-lg">{t.intro}</p>
+        </div>}
+        {pace && <div className="my-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div>
           {t.questions.map(([title, body], i) => (
             <section key={title} className="mb-7 border-b border-teal-900/20 pb-7">
               <h2 className="mb-3 font-playfair text-2xl font-bold sm:text-3xl"><span className="mr-3 text-teal-700">0{i+1}</span>{title}</h2>
@@ -102,17 +114,20 @@ export default function Guides({ pace = false }) {
           ))}
           <p>{t.note}</p>
           <a className="mt-5 inline-block rounded-full bg-teal-900 px-6 py-3 font-semibold text-white hover:bg-teal-800" href={url('contact')}>{l.ask} →</a>
+          </div>
+          <img src="/guests/palace.webp" width="960" height="720" loading="lazy" className="w-full rounded-3xl"
+            alt={{en:'Nasia and a guest outside ʻIolani Palace',de:'Nasia und ein Gast vor dem ʻIolani-Palast',es:'Nasia y una visitante frente al Palacio ʻIolani'}[lang]} />
         </div>}
         {pace && <h2 className="font-playfair text-3xl font-bold">{t.related}</h2>}
         <div className="my-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {Object.entries(tips).filter(([key]) => !pace || ['views','pearl','family'].includes(key)).map(([key,article]) =>
-            <GuideCard key={key} href={url(key)} title={article[lang].title} summary={article[lang].description} image={'/' + article.image} action={read} />
+            <GuideCard key={key} href={url(key)} title={article[lang].title} summary={article[lang].description} photo={guestPhoto(key,lang)} image={'/' + article.image} action={read} />
           )}
         </div>
         <h2 className="mt-14 font-playfair text-3xl font-bold">{planning}</h2>
         <div className={'my-8 grid gap-6 ' + (pace ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {cards.slice(pace ? 1 : 0).map(([key,title,summary,image]) =>
-            <GuideCard key={key} href={url(key)} title={title} summary={summary} image={image} action={t.explore} />
+            <GuideCard key={key} href={url(key)} title={title} summary={summary} image={image} photo={key === 'pace' ? {position:'50% 72%'} : null} action={t.explore} />
           )}
         </div>
         <aside className="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-sand p-7">
