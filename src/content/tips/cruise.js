@@ -9,21 +9,13 @@ export default {
   ],
   "en": {
     "slug": "honolulu-cruise-port-day",
-    "title": "Can a private Oʻahu tour fit your Honolulu port day?",
-    "description": "Identify Pier 2 or Pier 11 and work backward from all aboard. Try a sample port-day calculation before booking.",
-    "answer": "Start with the ship’s all-aboard deadline. Subtract the margin you need for delays and boarding, then count from the time you can realistically meet your guide ashore.",
+    "title": "A private Oʻahu shore excursion from Honolulu",
+    "description": "Explore Oʻahu at your own pace on a private shore excursion from Honolulu. Find your cruise pier and plan a day around the places you’d love to see.",
+    "answer": "If your ship arrives early and sails in the evening, we could spend the morning exploring historic Honolulu, stop for a local lunch and take a scenic drive along the coast. Staying overnight? You might enjoy a day on the North Shore and save Waikīkī for the next morning.",
     "sections": [
       [
         "Which pier will you use?",
-        "Honolulu Harbor has two cruise terminals. Pier 2 is near Channel Street, while Pier 11 is by Aloha Tower Drive. Send the pier shown on your sailing documents and reconfirm it on arrival. Agree on a meeting point outside the terminal before assuming a vehicle can meet you by the ship."
-      ],
-      [
-        "A six-hour example in Hawaii local time",
-        "Imagine meeting at 9 a.m. HST with all aboard at 4 p.m. HST. If you choose a 3 p.m. HST terminal return, you have six hours together, including driving, lunch and the return trip. If you get ashore at 10 a.m. HST, five hours remain. The one-hour margin is illustrative. Follow your cruise line’s instructions and check ship time against HST."
-      ],
-      [
-        "What would you drop first?",
-        "Choose one priority, perhaps historic Honolulu or a scenic drive. Treat a second stop as optional. A timed Pearl Harbor program changes the calculation because you need to arrive early. Include time to get from the gangway to the meeting point."
+        "Honolulu Harbor has two cruise terminals. The entrance to Pier 2 is at the west end of Channel Street, just off Ala Moana Boulevard. The entrance to Pier 11 is on Aloha Tower Drive. Check your cruise documents for your pier number."
       ],
       [
         "Let’s plan your perfect day on Oʻahu",
@@ -33,21 +25,13 @@ export default {
   },
   "de": {
     "slug": "honolulu-landausflug-auf-deutsch",
-    "title": "Landausflug auf Deutsch ab Honolulu – wie viel Zeit bleibt?",
-    "description": "So planen Sie Ihren deutschsprachigen Landausflug mit Pier, Bordzeit, Rückweg und Zeitreserve.",
-    "answer": "Rechnen Sie vom Zeitpunkt „Alle an Bord“ zurück. Entscheidend ist die Zeit vom Treffen an Land bis zur geplanten Rückkehr zum Terminal. Die Abfahrtszeit des Schiffes kann deutlich später liegen.",
+    "title": "Oʻahu auf Deutsch erleben – privater Landausflug ab Honolulu",
+    "description": "Entdecken Sie Oʻahu in Ihrem Tempo. Hier erfahren Sie, wo Ihr Schiff in Honolulu anlegt und wie Ihr privater Landausflug auf Deutsch aussehen könnte.",
+    "answer": "Legt Ihr Schiff früh morgens in Honolulu an und fährt erst abends weiter? Dann könnten wir vormittags das historische Zentrum von Honolulu erkunden, mittags eine lokale Spezialität probieren und nachmittags an der Küste entlangfahren. Bleibt Ihr Schiff über Nacht, bietet sich auch ein Tag an der North Shore an. Am nächsten Morgen hätten Sie dann noch Zeit für Waikīkī.",
     "sections": [
       [
-        "Wo genau treffen wir uns?",
-        "Honolulu hat zwei Kreuzfahrtterminals. Pier 2 liegt an der Channel Street, Pier 11 am Aloha Tower Drive. Teilen Sie mir den Pier aus Ihren Reiseunterlagen mit und prüfen Sie die Angabe am Ankunftstag erneut. Den Treffpunkt außerhalb des Terminals klären wir vorab."
-      ],
-      [
-        "Ein Rechenbeispiel in Hawaii-Ortszeit",
-        "Sie treffen mich um 9 Uhr HST und müssen um 16 Uhr HST an Bord sein. Bei einer geplanten Rückkehr um 15 Uhr HST bleiben sechs Stunden einschließlich Fahrten, Mittagspause und Rückweg. Kommen Sie erst um 10 Uhr HST von Bord, bleiben fünf. Die Stunde Reserve ist ein Beispiel. Prüfen Sie die Vorgaben der Reederei und gleichen Sie die Bordzeit mit der Ortszeit ab."
-      ],
-      [
-        "Welchen Stopp würden Sie streichen?",
-        "Wählen Sie einen Schwerpunkt, etwa das historische Honolulu oder eine Panoramafahrt. Ein zweites Ziel bleibt optional. Für einen Termin in Pearl Harbor müssen Sie frühzeitig vor Ort sein. Planen Sie den Weg von der Gangway zum Treffpunkt ein."
+        "An welchem Pier legt Ihr Schiff an?",
+        "Honolulu hat zwei Kreuzfahrtterminals. Der Eingang zu Pier 2 liegt am westlichen Ende der Channel Street, gleich am Ala Moana Boulevard. Den Eingang zu Pier 11 finden Sie am Aloha Tower Drive. Welcher Pier für Ihr Schiff vorgesehen ist, erfahren Sie in Ihren Reiseunterlagen."
       ],
       [
         "Planen wir gemeinsam Ihren perfekten Tag auf Oʻahu",
@@ -57,21 +41,13 @@ export default {
   },
   "es": {
     "slug": "excursion-crucero-honolulu",
-    "title": "¿Cabe un tour privado en tu escala en Honolulu?",
-    "description": "Calcula el tiempo disponible en Honolulu, confirma la terminal y organiza una excursión en español con margen para regresar.",
-    "answer": "Empieza por la hora límite para estar a bordo. Resta el margen para posibles retrasos y el embarque. El tiempo para recorrer Oʻahu empieza cuando ya puedes reunirte con tu guía en tierra.",
+    "title": "Excursión privada por Oʻahu en español desde el puerto de Honolulu",
+    "description": "Descubre Oʻahu a tu ritmo en una excursión privada en español. Consulta dónde atraca tu crucero en Honolulu y elige qué te gustaría conocer durante tu escala.",
+    "answer": "Si tu barco llega temprano y zarpa al anochecer, podemos recorrer el centro histórico de Honolulu por la mañana, probar algún plato local a la hora de comer y seguir la ruta por la costa. ¿Tu crucero pasa la noche en el puerto? Podrías dedicar el día a la costa norte de Oʻahu y dejar Waikīkī para la mañana siguiente.",
     "sections": [
       [
         "¿En qué muelle atraca tu barco?",
-        "Honolulu tiene dos terminales de cruceros. El muelle 2 está junto a Channel Street y el 11 cerca de Aloha Tower Drive. Confirma el muelle al llegar y acuerda un punto de encuentro fuera de la terminal. No des por hecho que el vehículo puede acercarse al barco."
-      ],
-      [
-        "Un ejemplo de seis horas en hora local de Hawái",
-        "Imagina que nos vemos a las 9:00 HST y tienes que estar a bordo a las 16:00 HST. Si decides volver a la terminal a las 15:00 HST, dispones de seis horas, incluidos los traslados, el almuerzo y el regreso. Si desembarcas a las 10:00 HST, quedan cinco. Esa hora de margen es ilustrativa. Comprueba la hora del barco y las instrucciones de la naviera."
-      ],
-      [
-        "¿Qué parada dejarías para otra ocasión?",
-        "Elige una prioridad, como el centro histórico o una ruta panorámica. Deja la segunda parada como opcional. Si tienes una reserva en Pearl Harbor, cuenta con la llegada anticipada. Incluye el tiempo para ir desde la pasarela al punto de encuentro."
+        "Honolulu tiene dos terminales de cruceros. La entrada al muelle 2 está en el extremo oeste de Channel Street, junto a Ala Moana Boulevard. La del muelle 11 está en Aloha Tower Drive. Consulta el número de muelle en los documentos de tu crucero."
       ],
       [
         "Planifiquemos juntos tu día ideal en Oʻahu",
