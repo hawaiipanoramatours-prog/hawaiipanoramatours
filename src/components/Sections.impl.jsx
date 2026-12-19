@@ -420,7 +420,7 @@ export function Offerings({ content, lang = 'de' }) {
    ========================================================= */
 export function Gallery({ lang = 'de' }) {
   const images = [
-    { src: '/Gallery1.JPG', alt: { de: 'Kunden auf Hawaii Tour 1', en: 'Guests on Hawai‘i tour 1', es: 'Visitantes en un tour por Hawaiʻi 1' } },
+    { src: '/guests/couple.webp', alt: { de: 'Ein Paar mit Blick auf Honolulu und Diamond Head', en: 'A couple at a lookout overlooking Honolulu and Diamond Head', es: 'Una pareja en un mirador con vistas a Honolulu y Diamond Head' } },
     { src: '/Gallery2.jpg', alt: { de: 'Kunden auf Hawaii Tour 2', en: 'Guests on Hawai‘i tour 2', es: 'Visitantes en un tour por Hawaiʻi 2' } },
     { src: '/image000000.jpg', alt: { de: 'Kunden auf Hawaii Tour 3', en: 'Guests on Hawai‘i tour 3', es: 'Visitantes en un tour por Hawaiʻi 3' } },
     { src: '/Gallery4.jpg', alt: { de: 'Kunden auf Hawaii Tour 4', en: 'Guests on Hawai‘i tour 4', es: 'Visitantes en un tour por Hawaiʻi 4' } },
@@ -544,7 +544,7 @@ export function MalamaAina({ lang = 'de' }) {
       text: 'Wir glauben, dass ein Besuch auf Hawaiʻi auch die Chance ist, etwas zurückzugeben. Auf Wunsch packen wir gemeinsam ein paar Minuten mit an – am Strand oder Aussichtspunkt entlang der Route – einfach als kleines Mahalo an die Insel, die uns beherbergt.',
       badge: 'Immer freiwillig · geht nicht von eurer Tourzeit ab',
       tagline: 'Travel with Aloha. Travel with Purpose.',
-      imgAlt: 'Der Insel etwas zurückgeben',
+      imgAlt: 'Nasia und eine Freundin sammeln Müll an einem Strand auf Oʻahu',
     },
     en: {
       eyebrow: 'Mālama ʻĀina',
@@ -552,7 +552,7 @@ export function MalamaAina({ lang = 'de' }) {
       text: "We believe visiting Hawaiʻi comes with the chance to give something back. On request, we're happy to spend a few minutes lending a hand at a beach or lookout along the way — just a small mahalo to the island that hosts us.",
       badge: "Always optional · won't cut into your tour time",
       tagline: 'Travel with Aloha. Travel with Purpose.',
-      imgAlt: 'Caring for the ʻāina',
+      imgAlt: 'Nasia and a friend picking up litter on an Oʻahu beach',
     },
     es: {
       eyebrow: 'Mālama ʻĀina',
@@ -560,7 +560,7 @@ export function MalamaAina({ lang = 'de' }) {
       text: 'Visitar Hawaiʻi también es una oportunidad para aportar algo a la isla. Si te apetece, podemos echar una mano unos minutos en una playa o un mirador durante el recorrido, como un pequeño mahalo a la isla que nos acoge.',
       badge: 'Siempre opcional · sin reducir el tiempo de tu tour',
       tagline: 'Viaja con aloha. Viaja con propósito.',
-      imgAlt: 'Cuidando la ʻāina',
+      imgAlt: 'Nasia y una amiga recogen basura en una playa de Oʻahu',
     },
   }
 
@@ -609,11 +609,12 @@ export function MalamaAina({ lang = 'de' }) {
               className="absolute inset-0 bg-gradient-to-br from-turquoise/15 to-sand"
               style={{ borderRadius: '42% 58% 53% 47% / 45% 40% 60% 55%' }}
             />
-            {/* Uses Beachpic.jpg from /public */}
             <img
-              src="/Beachpic.jpg"
+              src="/guests/cleanup.webp"
+              loading="lazy"
+              width="851" height="1200"
               alt={t.imgAlt}
-              className="relative w-full aspect-square max-w-xs object-cover border border-turquoise/30"
+              className="relative w-full aspect-square max-w-sm object-cover object-[50%_70%] border border-turquoise/30"
               style={{ borderRadius: '42% 58% 53% 47% / 45% 40% 60% 55%' }}
             />
           </div>

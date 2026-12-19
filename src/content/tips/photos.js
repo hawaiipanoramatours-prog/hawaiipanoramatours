@@ -2,9 +2,9 @@
 export const photos = {
   price: ['temple', '57%', 'Six guests at Byodo-In Temple', 'Sechs Gäste am Byodo-In-Tempel', 'Seis visitantes en el templo Byodo-In'],
   views: ['pali', '57%', 'Three guests at Nuʻuanu Pali Lookout', 'Drei Gäste am Nuʻuanu Pali Lookout', 'Tres visitantes en el mirador de Nuʻuanu Pali'],
-  family: ['coast', '50%', 'Three guests at an ocean lookout on Oʻahu', 'Drei Gäste an einem Aussichtspunkt am Meer auf Oʻahu', 'Tres visitantes en un mirador junto al mar en Oʻahu'],
+  family: ['parents', '37%', 'Nasia and two guests smiling by the ocean on Oʻahu', 'Nasia und zwei Gäste lächeln am Meer auf Oʻahu in die Kamera', 'Nasia y dos visitantes sonríen junto al mar en Oʻahu'],
   cruise: ['honolulu', '86%', 'Nasia and a guest by the King Kamehameha I statue in Honolulu', 'Nasia und ein Gast vor der Statue von König Kamehameha I. in Honolulu', 'Nasia y una visitante ante la estatua del rey Kamehameha I en Honolulu'],
-  pearl: ['missouri', '52%', 'Nasia and two guests beside the Battleship Missouri at Pearl Harbor', 'Nasia und zwei Gäste am Schlachtschiff Missouri in Pearl Harbor', 'Nasia y dos visitantes junto al acorazado Missouri en Pearl Harbor']
+  pearl: ['arizona', '30%', 'View of the USS Arizona Memorial from the shuttle boat', 'Blick vom Shuttleboot auf das USS Arizona Memorial', 'Vista del Memorial del USS Arizona desde la embarcación de traslado']
 }
 export function guestPhoto(key,lang) {
   const photo = photos[key]

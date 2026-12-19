@@ -50,7 +50,7 @@ export default function Article({articleKey,lang,url}) {
           h('p',{className:'text-base leading-relaxed sm:text-lg'},post.answer)),
         photo ? h('figure',{className:'relative my-auto md:col-span-2'},
           h('img',{className:'block w-full',src:photo.src,alt:photo.alt}),
-          articleKey === 'pearl' && h('figcaption',{className:'bg-teal-950 px-4 py-3 text-sm text-white'}, {en:'Battleship Missouri Memorial, Pearl Harbor',de:'Schlachtschiff Missouri in Pearl Harbor',es:'Acorazado Missouri en Pearl Harbor'}[lang]))
+          articleKey === 'pearl' && h('figcaption',{className:'bg-teal-950 px-4 py-3 text-sm text-white'}, {en:'USS Arizona Memorial, Pearl Harbor',de:'USS Arizona Memorial in Pearl Harbor',es:'Memorial del USS Arizona en Pearl Harbor'}[lang]))
         : h('img',{className:'h-48 w-full object-cover md:col-span-2 md:h-full',src:'/'+item.image,alt:''})),
       h('div',{className:'mx-auto max-w-3xl'},
         post.sections.map(([title,body],i)=>h('section',{key:i,className:'my-9'},
