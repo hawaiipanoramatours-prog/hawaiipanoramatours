@@ -4,6 +4,8 @@ import { tips } from '../content/tips/index.js'
 import { rates, labels } from '../lib/markets.js'
 
 const sources = {
+  missouri: ['Battleship Missouri Memorial • Accessibility','https://ussmissouri.org/visit/accessibility'],
+  passport: ['Pearl Harbor Historic Sites • USS Arizona Memorial','https://www.pearlharborhistoricsites.org/plan/uss-arizona-memorial'],
   dole: ['Dole Plantation • Pineapple Express','https://www.doleplantation.com/pineapple-express-train-tour/'],
   palace: ["ʻIolani Palace • Audio tours","https://www.iolanipalace.org/visit/tours-admission/self-led-audio-tours/"],
   north: ["North Shore • Go Hawaiʻi","https://www.gohawaii.com/islands/oahu/regions/north-shore"],
